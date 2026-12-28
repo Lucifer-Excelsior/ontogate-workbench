@@ -173,7 +173,7 @@ jobs:
         run: |
           rm -rf /tmp/ontogate-ci-app
           mkdir -p /tmp/ontogate-ci-rdf /tmp/ontogate-ci-releases /tmp/ontogate-ci-app
-          JAR_PATH="$(pwd)/services/ontogate-api/target/ontogate-api-1.0.0.jar"
+          JAR_PATH="$(pwd)/services/ontogate-api/target/ontogate-api-1.0.1.jar"
           (cd /tmp/ontogate-ci-app && jar -xf "$JAR_PATH")
           java -Xmx1536m -cp '/tmp/ontogate-ci-app/BOOT-INF/classes:/tmp/ontogate-ci-app/BOOT-INF/lib/*' io.ontogate.ontology.PlatformApiApplication > /tmp/api.log 2>&1 &
           API_PID=$!

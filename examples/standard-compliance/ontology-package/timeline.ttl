@@ -7,14 +7,18 @@
 
 <urn:changeset:standard-compliance-0.1.0>
     a prov:Activity ;
-    prov:endedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTime .
+    prov:endedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTimeStamp .
+
+<urn:changeset:standard-compliance-0.1.1>
+    a prov:Activity ;
+    prov:endedAtTime "2026-07-25T09:00:00Z"^^xsd:dateTimeStamp .
 
 <urn:timeline:fact:standard-compliance-001>
     a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
     rdf:subject <https://example.org/standard/demo-001> ;
     rdf:predicate comp:identifier ;
     rdf:object "ISO-IEC-27001-DEMO"^^xsd:string ;
-    prov:generatedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTimeStamp ;
     prov:wasGeneratedBy <urn:changeset:standard-compliance-0.1.0> ;
     ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000002" ;
     time:hasTime <urn:timeline:fact:standard-compliance-001#interval> .
@@ -26,3 +30,46 @@
 <urn:timeline:fact:standard-compliance-001#begin>
     a time:Instant ;
     time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp .
+
+<urn:timeline:fact:standard-compliance-002>
+    a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
+    rdf:subject <https://example.org/assessment/demo-001> ;
+    rdf:predicate comp:conforms ;
+    rdf:object false ;
+    prov:generatedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTimeStamp ;
+    prov:invalidatedAtTime "2026-07-25T09:00:00Z"^^xsd:dateTimeStamp ;
+    prov:wasGeneratedBy <urn:changeset:standard-compliance-0.1.0> ;
+    ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000002" ;
+    ontogate:supersededBy <urn:timeline:fact:standard-compliance-003> ;
+    time:hasTime <urn:timeline:fact:standard-compliance-002#interval> .
+
+<urn:timeline:fact:standard-compliance-002#interval>
+    a time:Interval ;
+    time:hasBeginning <urn:timeline:fact:standard-compliance-002#begin> ;
+    time:hasEnd <urn:timeline:fact:standard-compliance-002#end> .
+
+<urn:timeline:fact:standard-compliance-002#begin>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp .
+
+<urn:timeline:fact:standard-compliance-002#end>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-06-30T23:59:59Z"^^xsd:dateTimeStamp .
+
+<urn:timeline:fact:standard-compliance-003>
+    a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
+    rdf:subject <https://example.org/assessment/demo-001> ;
+    rdf:predicate comp:conforms ;
+    rdf:object true ;
+    prov:generatedAtTime "2026-07-25T09:00:00Z"^^xsd:dateTimeStamp ;
+    prov:wasGeneratedBy <urn:changeset:standard-compliance-0.1.1> ;
+    ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000003" ;
+    time:hasTime <urn:timeline:fact:standard-compliance-003#interval> .
+
+<urn:timeline:fact:standard-compliance-003#interval>
+    a time:Interval ;
+    time:hasBeginning <urn:timeline:fact:standard-compliance-003#begin> .
+
+<urn:timeline:fact:standard-compliance-003#begin>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-07-01T00:00:00Z"^^xsd:dateTimeStamp .

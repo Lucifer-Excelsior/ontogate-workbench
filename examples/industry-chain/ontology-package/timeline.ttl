@@ -7,14 +7,18 @@
 
 <urn:changeset:demo-0.1.0>
     a prov:Activity ;
-    prov:endedAtTime "2026-07-24T08:00:00Z"^^xsd:dateTime .
+    prov:endedAtTime "2026-07-24T08:00:00Z"^^xsd:dateTimeStamp .
+
+<urn:changeset:demo-0.1.1>
+    a prov:Activity ;
+    prov:endedAtTime "2026-07-24T09:00:00Z"^^xsd:dateTimeStamp .
 
 <urn:timeline:fact:industry-chain-001>
     a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
     rdf:subject core:org-acme ;
     rdf:predicate core:identifier ;
     rdf:object "ORG-ACME-001"^^xsd:string ;
-    prov:generatedAtTime "2026-07-24T08:00:00Z"^^xsd:dateTime ;
+    prov:generatedAtTime "2026-07-24T08:00:00Z"^^xsd:dateTimeStamp ;
     prov:wasGeneratedBy <urn:changeset:demo-0.1.0> ;
     ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000001" ;
     time:hasTime <urn:timeline:fact:industry-chain-001#interval> .
@@ -26,3 +30,46 @@
 <urn:timeline:fact:industry-chain-001#begin>
     a time:Instant ;
     time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp .
+
+<urn:timeline:fact:industry-chain-002>
+    a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
+    rdf:subject core:org-acme ;
+    rdf:predicate core:develops ;
+    rdf:object core:tech-lfp ;
+    prov:generatedAtTime "2026-07-24T08:00:00Z"^^xsd:dateTimeStamp ;
+    prov:invalidatedAtTime "2026-07-24T09:00:00Z"^^xsd:dateTimeStamp ;
+    prov:wasGeneratedBy <urn:changeset:demo-0.1.0> ;
+    ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000001" ;
+    ontogate:supersededBy <urn:timeline:fact:industry-chain-003> ;
+    time:hasTime <urn:timeline:fact:industry-chain-002#interval> .
+
+<urn:timeline:fact:industry-chain-002#interval>
+    a time:Interval ;
+    time:hasBeginning <urn:timeline:fact:industry-chain-002#begin> ;
+    time:hasEnd <urn:timeline:fact:industry-chain-002#end> .
+
+<urn:timeline:fact:industry-chain-002#begin>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp .
+
+<urn:timeline:fact:industry-chain-002#end>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-06-30T23:59:59Z"^^xsd:dateTimeStamp .
+
+<urn:timeline:fact:industry-chain-003>
+    a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
+    rdf:subject core:org-acme ;
+    rdf:predicate core:develops ;
+    rdf:object core:tech-solid-state ;
+    prov:generatedAtTime "2026-07-24T09:00:00Z"^^xsd:dateTimeStamp ;
+    prov:wasGeneratedBy <urn:changeset:demo-0.1.1> ;
+    ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000002" ;
+    time:hasTime <urn:timeline:fact:industry-chain-003#interval> .
+
+<urn:timeline:fact:industry-chain-003#interval>
+    a time:Interval ;
+    time:hasBeginning <urn:timeline:fact:industry-chain-003#begin> .
+
+<urn:timeline:fact:industry-chain-003#begin>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-07-01T00:00:00Z"^^xsd:dateTimeStamp .

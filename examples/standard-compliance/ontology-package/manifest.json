@@ -35,7 +35,7 @@
     "examples.jsonld": "92baf744195786abd17c2c88e77a63d6f165dd61fcca35846a390cb66520051f",
     "provenance.ttl": "933b64f2bcc54152ee725ae5465a3f06ab3658678521a561403cb63a526ad796",
     "tests/cq-001.rq": "a962f6b8d87a4d14326c872e04e6cd2c12caf471323ef9d309bc88a4a851164b",
-    "timeline.ttl": "401af3fb104d21dee0d8eacad27cf385392cfa3fd0173ac668df279fef74cdc3"
+    "timeline.ttl": "084a8b5dadede26de69906943b9e0feeb57f3aebc5f8238d50c0053e0ffda195"
   },
   "provenance": {
     "generatedBy": "urn:service:ontogate-api",

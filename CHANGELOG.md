@@ -3,6 +3,13 @@
 All notable changes to **OntoGate** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-28
+
+### Changed
+- **License & FAIR Packaging Hygiene**: Restored verbatim canonical Apache License 2.0 text in `LICENSE` (enabling automated GitHub SPDX `Apache-2.0` detection while preserving attribution in `NOTICE`), synchronized `docs/w3id/.htaccess` and `docs/w3id/README.md` with `perma-id/w3id.org#7687`, cleaned `.zenodo.json` related identifiers to pin `tree/v1.0.1`, and added live CI status badge and Studio Web preview screenshots to `README.md`.
+- **Stage 05 Verification Banner Clarity**: Refined `studio-web/app/quality/quality-page.tsx` so ontologies with `0` OWL 2 EL profile violations under `COHERENT_INCOMPLETE` (e.g., due to `owl:DatatypeProperty` declarations outside ELK 0.6.0's completeness allowlist) report *"ELK completeness scope noted below"* instead of referencing out-of-profile constructs.
+- **Bi-Temporal Reference Package Enrichment**: Standardized all timestamps in `examples/industry-chain/ontology-package/timeline.ttl` and `examples/standard-compliance/ontology-package/timeline.ttl` to `xsd:dateTimeStamp` (matching `vocab/ontogate-bitemporal.ttl` and `ABoxTimelineSupport`) and added multi-revision bounded validity, invalidation (`prov:invalidatedAtTime`), and replacement lineage (`ontogate:supersededBy`) facts verified via Python `RDFLib` / `OWL-RL` / `pySHACL`.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added

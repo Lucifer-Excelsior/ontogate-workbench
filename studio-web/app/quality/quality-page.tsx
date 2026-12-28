@@ -784,7 +784,9 @@ export function QualityPage() {
                       <strong>
                         {validationPassed
                           ? validation.owlReasoningStatus === "COHERENT_INCOMPLETE"
-                            ? "Passed within ELK OWL 2 EL subset (out-of-profile constructs noted below)."
+                            ? (validation.owlProfileViolationTotalCount ?? validation.owlProfileViolations?.length ?? 0) > 0
+                              ? "Passed within ELK OWL 2 EL subset (out-of-profile constructs noted below)."
+                              : "Passed within ELK OWL 2 EL subset (ELK completeness scope noted below)."
                             : "All layers passed (0 errors, 0 unsatisfiable classes, 0 SHACL violations)."
                           : `Gate blocked (${humanizeEnum(validation.owlReasoningStatus || validation.status)}): ${totalDiagnostics} diagnostic(s) detected.`}
                       </strong>

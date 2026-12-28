@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![OntoGate CI](https://github.com/Lucifer-Excelsior/ontogate-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Lucifer-Excelsior/ontogate-workbench/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25711316.svg)](https://doi.org/10.5281/zenodo.25711316)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25711315.svg)](https://doi.org/10.5281/zenodo.25711315)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](./services/ontogate-api/pom.xml)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](./package.json)
 [![W3C Standards](https://img.shields.io/badge/W3C-RDF%201.1%20%7C%20OWL%202%20EL%20%7C%20SHACL%20%7C%20SPARQL%201.1%20%7C%20PROV--O%20%7C%20OWL--Time-0ea5e9.svg)](#architecture)
@@ -24,7 +24,7 @@
 - **Deterministic 2-Hop TBox Graph Analytics**: Zero-randomness structural inspection of TBox topology, computing degree centrality, weakly connected communities, and degree-prioritized 2-hop Smoothed Adamic-Adar link suggestions (`truncated`-aware).
 - **Configurable Research & Enterprise Governance Tiers**: Supports both `PRACTICE` mode (single-researcher self-approval with full audit trails) and `STANDARD` mode (strict two-person separation of duties with workspace role management).
 - **Portable W3C Ontology Packages**: Exports immutable ZIP bundles containing `ontology.ttl` (TBox/ABox unioned with active materialized triples), `shapes.ttl`, PROV-O `provenance.ttl`, bi-temporal `timeline.ttl`, and a SHA-256 `manifest.json` embedding cryptographic `qualityEvidence` gate attestation (`findingsSha256`, policy version, and blocker/warning/waived counts; schema `https://w3id.org/ontogate-workbench/spec/ontology-package/0.1/schema.json`; static reference packages under `examples/*` also include optional `examples.jsonld` graphs), independently verified in CI with Python (`RDFLib`, `OWL-RL`, `pySHACL`).
-- **Read-Only MCP Runtime (`@ontogate-workbench/mcp-server`)**: Exposes published, immutable, role- and quota-governed read-only query tools to Claude Desktop, Cursor, or any MCP 1.0 client over Stdio or Streamable HTTP.
+- **Read-Only MCP Runtime (`@ontogate-workbench/mcp-server`)**: Exposes published, immutable, role- and quota-governed read-only query tools to Claude Desktop, Cursor, or any MCP (Revision 2025-11-25) client over Stdio or Streamable HTTP.
 
 ---
 
@@ -32,14 +32,14 @@
 
 | Nr. | Code Metadata Description | OntoGate Specification |
 | :---: | :--- | :--- |
-| **C1** | Current code version | `v1.0.0` |
-| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25711316`](https://doi.org/10.5281/zenodo.25711316) *(Zenodo archival snapshot of tag [`v1.0.0`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.0); concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315))* |
+| **C1** | Current code version | `v1.0.1` |
+| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315) *(Zenodo concept DOI resolving to latest archived release [`v1.0.1`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.1))* |
 | **C3** | Permanent link to Reproducible Capsule | `None` *(reproducible locally via zero-API-key Docker Compose; FAIR `w3id.org` PURL namespace pending [`perma-id/w3id.org#7687`](https://github.com/perma-id/w3id.org/pull/7687))* |
 | **C4** | Legal Code License | Apache License 2.0 (`Apache-2.0`) |
 | **C5** | Code versioning system used | `git` |
 | **C6** | Software code languages, tools, and services used | Java 21 (Spring Boot 3.5.16, Apache Jena 6.1.0 ARQ/SHACL/TDB2, OWL API 5.5.1, ELK 0.6.0, Flyway), TypeScript / React 19 (Next/Vinext), Node.js 22 (`@modelcontextprotocol/sdk`), Python 3.12+ (`rdflib`, `owlrl`, `pyshacl`), PostgreSQL 17.10, Docker Compose |
 | **C7** | Compilation requirements, operating environments & dependencies | Linux, macOS, or Windows (WSL2); Docker 24+ & Docker Compose v2 (or JDK 21 + Maven 3.9 + Node.js >= 22.13 + PostgreSQL 17 + Python 3.12+) |
-| **C8** | If available, link to developer documentation/manual | [`README.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/README.md), [`docs/ARCHITECTURE.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/docs/ARCHITECTURE.md), [`contracts/platform-api.openapi.yaml`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/contracts/platform-api.openapi.yaml), [`SECURITY.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/SECURITY.md) |
+| **C8** | If available, link to developer documentation/manual | [`README.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/README.md), [`docs/ARCHITECTURE.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/docs/ARCHITECTURE.md), [`contracts/platform-api.openapi.yaml`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/contracts/platform-api.openapi.yaml), [`SECURITY.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/SECURITY.md) |
 | **C9** | Support email for questions | `yinzheng@caict.ac.cn` (Zheng Yin, CAICT) & GitHub Issues (`https://github.com/Lucifer-Excelsior/ontogate-workbench/issues`) |
 
 ---
@@ -285,7 +285,7 @@ docker run --rm -v "$PWD:/workspace" -w /workspace python:3.12-slim@sha256:5b5fe
 
 ## MCP Agent Integration
 
-Publish a read-only query template in Stage 06 (`/runtime`), then attach any MCP 1.0 client (e.g., Claude Desktop or Cursor) to `@ontogate-workbench/mcp-server`:
+Publish a read-only query template in Stage 06 (`/runtime`), then attach any MCP (Revision 2025-11-25) client (e.g., Claude Desktop or Cursor) to `@ontogate-workbench/mcp-server`:
 
 ```json
 {
@@ -325,7 +325,7 @@ OntoGate's REST API is specified in [`contracts/platform-api.openapi.yaml`](./co
 
 ## Citation
 
-If you use OntoGate in academic research, please cite it via [CITATION.cff](./CITATION.cff) or Zenodo DOI [`10.5281/zenodo.25711316`](https://doi.org/10.5281/zenodo.25711316) (concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315)).
+If you use OntoGate in academic research, please cite it via [CITATION.cff](./CITATION.cff) or Zenodo concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315) (resolving to the latest archived release).
 
 ## Contributing & Security
 
