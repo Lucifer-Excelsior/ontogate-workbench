@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:vann="http://purl.org/vocab/vann/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:ObjectProperty rdf:about="https://w3id.org/ontogate-workbench/ns/bitemporal#supersededBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal#BiTemporalFact"/>
+    <rdfs:range rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal#BiTemporalFact"/>
+    <rdfs:isDefinedBy>
+      <owl:Ontology rdf:about="https://w3id.org/ontogate-workbench/ns/bitemporal">
+        <owl:versionIRI rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal/1.0.0"/>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <rdfs:label xml:lang="en">OntoGate Bi-Temporal Fact Vocabulary</rdfs:label>
+        <dcterms:title xml:lang="en">OntoGate Portable Bi-Temporal ABox Vocabulary</dcterms:title>
+        <dcterms:creator>Zheng Yin (China Academy of Information and Communications Technology)</dcterms:creator>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2026-01-01T00:00:00Z</dcterms:created>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2026-12-28T00:00:00Z</dcterms:modified>
+        <dcterms:license rdf:resource="https://www.apache.org/licenses/LICENSE-2.0"/>
+        <vann:preferredNamespacePrefix>ontogate</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://w3id.org/ontogate-workbench/ns/bitemporal#</vann:preferredNamespaceUri>
+        <dcterms:description xml:lang="en">Formal W3C OWL 2 DL / RDFS vocabulary defining the extension terms used in OntoGate's
+portable bi-temporal RDF export (`timeline.ttl`) and dual-plane materialization tombstones. Every asserted ABox
+fact occurrence in `timeline.ttl` is typed as an instance of `ontogate:BiTemporalFact`, `prov:Entity`, and
+RDF 1.1 `rdf:Statement`, pairing W3C PROV-O transaction time (`prov:generatedAtTime`, `prov:invalidatedAtTime`,
+`prov:wasGeneratedBy`) with W3C OWL-Time domain validity intervals (`time:hasTime` -&gt; `time:Interval` -&gt;
+`time:hasBeginning` / `time:hasEnd`).
+
+Note on W3C OWL 2 Reserved Vocabulary &amp; Datatype Map Compliance:
+To remain strictly compliant with W3C OWL 2 Structural Specification §4.7 and §5.1 (which exclude `xsd:date` from
+the OWL 2 DL Datatype Map and reserve `rdf:Statement` from OWL 2 DL/EL class axioms), all vocabulary timestamps
+use `xsd:dateTimeStamp`, `ontogate:BiTemporalFact` subclasses `prov:Entity` in the TBox and links to `rdf:Statement`
+and `time:Interval` via `rdfs:seeAlso`, while exported ABox fact instances assert both `rdf:type rdf:Statement`
+and `rdf:type ontogate:BiTemporalFact` for direct RDF 1.1 / SPARQL 1.1 reification interoperability.</dcterms:description>
+      </owl:Ontology>
+    </rdfs:isDefinedBy>
+    <rdfs:label xml:lang="en">superseded by</rdfs:label>
+    <rdfs:comment xml:lang="en">Links an invalidated BiTemporalFact occurrence to the newer BiTemporalFact occurrence that replaced it in transaction time.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/ontogate-workbench/ns/bitemporal#tombstonedAt">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTimeStamp"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal"/>
+    <rdfs:label xml:lang="en">tombstoned at</rdfs:label>
+    <rdfs:comment xml:lang="en">UTC timestamp (xsd:dateTimeStamp) at which an upstream-deleted materialized entity was tombstoned under TOMBSTONE deletion policy.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+  <owl:DatatypeProperty rdf:about="https://w3id.org/ontogate-workbench/ns/bitemporal#revision">
+    <rdfs:domain rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal#BiTemporalFact"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal"/>
+    <rdfs:label xml:lang="en">revision</rdfs:label>
+    <rdfs:comment xml:lang="en">Content-addressed repository revision digest (e.g., sha256:...) in which this fact occurrence was recorded.</rdfs:comment>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+  <owl:Class rdf:about="https://w3id.org/ontogate-workbench/ns/bitemporal#BiTemporalFact">
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:seeAlso rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement"/>
+    <rdfs:seeAlso rdf:resource="http://www.w3.org/2006/time#Interval"/>
+    <rdfs:isDefinedBy rdf:resource="https://w3id.org/ontogate-workbench/ns/bitemporal"/>
+    <rdfs:label xml:lang="en">Bi-Temporal Fact</rdfs:label>
+    <rdfs:comment xml:lang="en">A single reified occurrence of an ABox assertion carrying both transaction-time provenance
+(via W3C PROV-O `prov:generatedAtTime`, optional `prov:invalidatedAtTime`, and `prov:wasGeneratedBy`)
+and domain validity-time bounds (via W3C OWL-Time `time:hasTime` referencing a `time:Interval`).</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity"/>
+  <owl:Class rdf:about="http://www.w3.org/2006/time#Interval"/>
+</rdf:RDF>

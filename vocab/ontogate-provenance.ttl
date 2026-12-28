@@ -1,0 +1,39 @@
+@prefix owl:           <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:           <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:           <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:       <http://purl.org/dc/terms/> .
+@prefix vann:          <http://purl.org/vocab/vann/> .
+@prefix prov:          <http://www.w3.org/ns/prov#> .
+@prefix ontogate-prov: <https://w3id.org/ontogate-workbench/ns/provenance#> .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:created a owl:AnnotationProperty .
+dcterms:modified a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+prov:Activity a owl:Class .
+
+<https://w3id.org/ontogate-workbench/ns/provenance> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/ontogate-workbench/ns/provenance/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "OntoGate Provenance Extension Vocabulary"@en ;
+    dcterms:title "OntoGate Provenance Extension Vocabulary"@en ;
+    dcterms:description "Lightweight W3C PROV-O extension vocabulary linking document extraction and governance commit activities to immutable content-addressed ontology revisions."@en ;
+    dcterms:creator "Zheng Yin (China Academy of Information and Communications Technology)" ;
+    dcterms:created "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ;
+    dcterms:modified "2026-12-28T00:00:00Z"^^xsd:dateTimeStamp ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    vann:preferredNamespacePrefix "ontogate-prov" ;
+    vann:preferredNamespaceUri "https://w3id.org/ontogate-workbench/ns/provenance#"^^xsd:anyURI .
+
+ontogate-prov:resultRevision a owl:DatatypeProperty ;
+    rdfs:domain prov:Activity ;
+    rdfs:range xsd:string ;
+    rdfs:label "result revision"@en ;
+    rdfs:comment "Content-addressed SHA-256 ontology project revision produced by an applied document extraction or governance commit activity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ontogate-workbench/ns/provenance> .

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/ontogate-workbench/spec/ontology-package/0.1/schema.json",
+  "title": "Ontology Package Manifest 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "id", "name", "version", "baseIri", "versionIri", "createdAt", "languages", "profiles", "entrypoints", "integrity", "provenance"],
+  "properties": {
+    "specVersion": { "const": "0.1" },
+    "id": { "type": "string", "format": "uri" },
+    "name": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+    "baseIri": { "type": "string", "format": "uri" },
+    "versionIri": { "type": "string", "format": "uri" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$" }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["RDF-1.1", "RDFS-1.1", "OWL-2-EL", "OWL-2-QL", "OWL-2-RL", "OWL-2-DL", "SHACL-1.0-Core", "SPARQL-1.1"] }
+    },
+    "entrypoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ontology"],
+      "properties": {
+        "ontology": { "$ref": "#/$defs/path" },
+        "shapes": { "$ref": "#/$defs/path" },
+        "examples": { "$ref": "#/$defs/path" },
+        "provenance": { "$ref": "#/$defs/path" },
+        "timeline": { "$ref": "#/$defs/path" },
+        "tests": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+        "documentation": { "$ref": "#/$defs/path" }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "format": "uri" },
+          "versionIri": { "type": "string", "format": "uri" },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/path" },
+      "additionalProperties": { "$ref": "#/$defs/sha256" }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedBy", "changeSet", "approvedBy"],
+      "properties": {
+        "generatedBy": { "type": "string", "format": "uri" },
+        "changeSet": { "type": "string", "format": "uri" },
+        "approvedBy": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "qualityEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "policyId", "policyVersion", "status", "blockerCount", "warningCount", "waivedCount", "findingsSha256"],
+      "properties": {
+        "runId": { "type": "string", "minLength": 1 },
+        "policyId": { "type": "string", "minLength": 1 },
+        "policyVersion": { "type": "integer", "minimum": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "blockerCount": { "type": "integer", "minimum": 0 },
+        "warningCount": { "type": "integer", "minimum": 0 },
+        "waivedCount": { "type": "integer", "minimum": 0 },
+        "findingsSha256": { "type": "string", "pattern": "^(?:sha256:)?[a-f0-9]{64}$" }
+      }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

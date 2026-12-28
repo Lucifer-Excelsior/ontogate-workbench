@@ -1,0 +1,17 @@
+@prefix comp: <https://example.org/standard-compliance#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+comp:StandardShape a sh:NodeShape ;
+    sh:targetClass comp:Standard ;
+    sh:property [ sh:path comp:identifier ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "Every Standard must declare a string identifier."@en ] .
+
+comp:RequirementShape a sh:NodeShape ;
+    sh:targetClass comp:Requirement ;
+    sh:property [ sh:path comp:statement ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "Every Requirement must declare a normative statement."@en ] .
+
+comp:AssessmentShape a sh:NodeShape ;
+    sh:targetClass comp:Assessment ;
+    sh:property [ sh:path comp:assesses ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path comp:againstRequirement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path comp:conforms ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .

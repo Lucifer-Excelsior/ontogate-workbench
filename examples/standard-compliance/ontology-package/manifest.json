@@ -1,0 +1,57 @@
+{
+  "specVersion": "0.1",
+  "id": "https://w3id.org/ontogate-workbench/packages/standard-compliance",
+  "name": {
+    "en": "Standard Compliance Assessment Model (Reference Package)"
+  },
+  "version": "0.1.0",
+  "baseIri": "https://example.org/standard-compliance#",
+  "versionIri": "https://example.org/standard-compliance/0.1.0",
+  "createdAt": "2026-07-25T08:00:00Z",
+  "languages": [
+    "en"
+  ],
+  "profiles": [
+    "RDF-1.1",
+    "RDFS-1.1",
+    "OWL-2-EL",
+    "SHACL-1.0-Core",
+    "SPARQL-1.1"
+  ],
+  "entrypoints": {
+    "ontology": "ontology.ttl",
+    "shapes": "shapes.ttl",
+    "examples": "examples.jsonld",
+    "provenance": "provenance.ttl",
+    "tests": [
+      "tests/cq-001.rq"
+    ],
+    "timeline": "timeline.ttl"
+  },
+  "dependencies": [],
+  "integrity": {
+    "ontology.ttl": "b576a2abd0611b89d6fa9cc5fab8263ea517280506264d53614a526c8e5fa8a8",
+    "shapes.ttl": "65fc634acb5aaf2db00d83764f3d541bac09d7b8307d54d0bec99f7a9c846905",
+    "examples.jsonld": "92baf744195786abd17c2c88e77a63d6f165dd61fcca35846a390cb66520051f",
+    "provenance.ttl": "933b64f2bcc54152ee725ae5465a3f06ab3658678521a561403cb63a526ad796",
+    "tests/cq-001.rq": "a962f6b8d87a4d14326c872e04e6cd2c12caf471323ef9d309bc88a4a851164b",
+    "timeline.ttl": "401af3fb104d21dee0d8eacad27cf385392cfa3fd0173ac668df279fef74cdc3"
+  },
+  "provenance": {
+    "generatedBy": "urn:service:ontogate-api",
+    "changeSet": "urn:changeset:standard-compliance-0.1.0",
+    "approvedBy": [
+      "urn:user:compliance-reviewer"
+    ]
+  },
+  "qualityEvidence": {
+    "runId": "urn:quality-run:standard-compliance-0.1.0",
+    "policyId": "urn:quality-policy:default-owl2el-shacl",
+    "policyVersion": 1,
+    "status": "PASSED",
+    "blockerCount": 0,
+    "warningCount": 0,
+    "waivedCount": 0,
+    "findingsSha256": "sha256:8dc3d5bd46c749cae03e80099cfb75c0955dcbb85ee8bf55475130c6a6326fcf"
+  }
+}

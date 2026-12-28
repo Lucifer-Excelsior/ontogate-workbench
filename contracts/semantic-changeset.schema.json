@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/ontogate-workbench/spec/semantic-changeset/0.1/schema.json",
+  "title": "Semantic ChangeSet 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "id", "projectId", "baseRevision", "createdAt", "message", "operations"],
+  "properties": {
+    "specVersion": { "const": "0.1" },
+    "id": { "type": "string", "format": "uri", "maxLength": 255 },
+    "projectId": { "type": "string", "format": "uri" },
+    "baseRevision": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "ai",
+            "import",
+            "rdf_import",
+            "system",
+            "branch_merge",
+            "ontology_module",
+            "ontology_module_package",
+            "document_candidate",
+            "document-evidence",
+            "quality-repair",
+            "reference_rewrite"
+          ]
+        },
+        "actorId": { "type": "string", "format": "uri" },
+        "model": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "format": "uri-reference" } },
+        "branchId": { "type": "string" },
+        "mergeRequestId": { "type": "string" },
+        "moduleId": { "type": "string" },
+        "releaseId": { "type": "string" },
+        "packageSha256": { "type": "string" },
+        "proposalId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "documentId": { "type": "string" },
+        "extractionBatchId": { "type": "string" },
+        "format": { "type": "string" },
+        "qualityFindingCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/operation" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["source"],
+        "properties": {
+          "source": {
+            "type": "object",
+            "properties": { "kind": { "const": "ai" } },
+            "required": ["kind"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "required": ["model", "evidence"],
+            "properties": {
+              "evidence": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "iri": { "type": "string", "format": "uri", "minLength": 1 },
+    "termRef": {
+      "oneOf": [
+        { "$ref": "#/$defs/iri" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["iri"],
+          "properties": {
+            "kind": { "type": "string", "minLength": 1 },
+            "iri": { "$ref": "#/$defs/iri" }
+          }
+        }
+      ]
+    },
+    "axiom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "SubClassOf",
+            "EquivalentClasses",
+            "DisjointClasses",
+            "SubObjectPropertyOf",
+            "SubDataPropertyOf",
+            "ObjectPropertyCharacteristic",
+            "DatatypePropertyCharacteristic",
+            "ObjectPropertyDomain",
+            "ObjectPropertyRange",
+            "DatatypePropertyDomain",
+            "DatatypePropertyRange",
+            "InverseObjectProperties",
+            "ClassAssertion",
+            "ObjectPropertyAssertion",
+            "DataPropertyAssertion"
+          ]
+        },
+        "subClass": { "$ref": "#/$defs/termRef" },
+        "superClass": { "$ref": "#/$defs/termRef" },
+        "classIri": { "$ref": "#/$defs/termRef" },
+        "equivalentClass": { "$ref": "#/$defs/termRef" },
+        "disjointClass": { "$ref": "#/$defs/termRef" },
+        "subProperty": { "$ref": "#/$defs/termRef" },
+        "superProperty": { "$ref": "#/$defs/termRef" },
+        "property": { "$ref": "#/$defs/termRef" },
+        "inverseProperty": { "$ref": "#/$defs/termRef" },
+        "characteristic": { "$ref": "#/$defs/iri" },
+        "domain": { "$ref": "#/$defs/termRef" },
+        "range": { "$ref": "#/$defs/termRef" },
+        "individual": { "$ref": "#/$defs/termRef" },
+        "subject": { "$ref": "#/$defs/termRef" },
+        "object": { "$ref": "#/$defs/termRef" },
+        "value": { "type": ["string", "number", "boolean"] },
+        "language": { "type": "string" },
+        "datatype": { "$ref": "#/$defs/iri" },
+        "validFrom": { "type": ["string", "null"], "format": "date-time" },
+        "validUntil": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "SubClassOf" } } },
+          "then": { "required": ["subClass", "superClass"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "EquivalentClasses" } } },
+          "then": { "required": ["classIri", "equivalentClass"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "DisjointClasses" } } },
+          "then": { "required": ["classIri", "disjointClass"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["SubObjectPropertyOf", "SubDataPropertyOf"] } } },
+          "then": { "required": ["subProperty", "superProperty"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["ObjectPropertyCharacteristic", "DatatypePropertyCharacteristic"] } } },
+          "then": { "required": ["property", "characteristic"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["ObjectPropertyDomain", "DatatypePropertyDomain"] } } },
+          "then": { "required": ["property", "domain"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["ObjectPropertyRange", "DatatypePropertyRange"] } } },
+          "then": { "required": ["property", "range"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "InverseObjectProperties" } } },
+          "then": { "required": ["property", "inverseProperty"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ClassAssertion" } } },
+          "then": { "required": ["individual", "classIri"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ObjectPropertyAssertion" } } },
+          "then": { "required": ["subject", "property", "object"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "DataPropertyAssertion" } } },
+          "then": { "required": ["subject", "property", "value"] }
+        }
+      ]
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/iri" },
+        "targetClass": { "$ref": "#/$defs/iri" },
+        "path": { "$ref": "#/$defs/iri" },
+        "minCount": { "type": "integer", "minimum": 0 },
+        "maxCount": { "type": "integer", "minimum": 0 },
+        "minLength": { "type": "integer", "minimum": 0 },
+        "maxLength": { "type": "integer", "minimum": 0 },
+        "datatype": { "$ref": "#/$defs/iri" },
+        "classIri": { "$ref": "#/$defs/iri" },
+        "nodeKind": { "$ref": "#/$defs/iri" },
+        "pattern": { "type": "string", "minLength": 1 },
+        "severity": { "$ref": "#/$defs/iri" },
+        "message": { "type": "string" },
+        "language": { "type": "string" }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "op": {
+          "enum": [
+            "createEntity",
+            "deprecateEntity",
+            "renameIri",
+            "copyEntity",
+            "moveClass",
+            "mergeEntity",
+            "setAnnotation",
+            "removeAnnotation",
+            "addAxiom",
+            "removeAxiom",
+            "addShape",
+            "removeShape",
+            "setOntologyImports",
+            "importRdfModule",
+            "importRdf"
+          ]
+        },
+        "entityType": { "enum": ["Class", "ObjectProperty", "DatatypeProperty", "AnnotationProperty", "NamedIndividual"] },
+        "iri": { "$ref": "#/$defs/iri" },
+        "newIri": { "$ref": "#/$defs/iri" },
+        "targetIri": { "$ref": "#/$defs/iri" },
+        "oldParentIri": { "$ref": "#/$defs/iri" },
+        "newParentIri": { "$ref": "#/$defs/iri" },
+        "predicate": { "$ref": "#/$defs/iri" },
+        "value": { "type": ["string", "number", "boolean"] },
+        "language": { "type": "string" },
+        "datatype": { "$ref": "#/$defs/iri" },
+        "reason": { "type": "string" },
+        "ontologyIri": { "$ref": "#/$defs/iri" },
+        "importIris": { "type": "array", "items": { "$ref": "#/$defs/iri" } },
+        "turtle": { "type": "string", "minLength": 1 },
+        "packageSha256": { "type": "string" },
+        "format": { "type": "string" },
+        "mode": { "type": "string" },
+        "parsedStatements": { "type": "integer", "minimum": 0 },
+        "addedStatements": { "type": "integer", "minimum": 0 },
+        "axiom": { "$ref": "#/$defs/axiom" },
+        "shape": { "$ref": "#/$defs/shape" },
+        "targetId": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "op": { "const": "createEntity" } } },
+          "then": { "required": ["entityType", "iri"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "deprecateEntity" } } },
+          "then": { "required": ["iri"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "renameIri" } } },
+          "then": { "required": ["iri", "newIri"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "copyEntity" } } },
+          "then": { "required": ["iri", "newIri"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "moveClass" } } },
+          "then": { "required": ["iri", "newParentIri"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "mergeEntity" } } },
+          "then": { "required": ["iri", "targetIri"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "setAnnotation" } } },
+          "then": { "required": ["iri", "predicate", "value"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "removeAnnotation" } } },
+          "then": { "required": ["iri", "predicate"] }
+        },
+        {
+          "if": { "properties": { "op": { "enum": ["addAxiom", "removeAxiom"] } } },
+          "then": { "required": ["axiom"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "addShape" } } },
+          "then": {
+            "required": ["shape"],
+            "properties": {
+              "shape": { "required": ["id", "targetClass", "path"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "op": { "const": "removeShape" } } },
+          "then": { "anyOf": [{ "required": ["targetId"] }, { "required": ["shape"] }] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "setOntologyImports" } } },
+          "then": { "required": ["ontologyIri", "importIris"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "importRdfModule" } } },
+          "then": { "required": ["turtle"] }
+        },
+        {
+          "if": { "properties": { "op": { "const": "importRdf" } } },
+          "then": { "required": ["format", "parsedStatements", "addedStatements"] }
+        }
+      ]
+    }
+  }
+}

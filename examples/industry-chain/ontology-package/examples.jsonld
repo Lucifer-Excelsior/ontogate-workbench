@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "core": "https://example.org/industry-chain#",
+    "id": "core:identifier",
+    "develops": { "@id": "core:develops", "@type": "@id" }
+  },
+  "@id": "https://example.org/organization/demo-lab",
+  "@type": "core:Organization",
+  "id": "ORG-001",
+  "develops": "https://example.org/technology/knowledge-graph"
+}

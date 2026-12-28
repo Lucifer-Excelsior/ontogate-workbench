@@ -1,0 +1,37 @@
+@prefix core: <https://example.org/industry-chain#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/industry-chain>
+    a owl:Ontology ;
+    owl:versionIRI <https://example.org/industry-chain/0.1.0> ;
+    dcterms:title "Industry Chain Relationship Model (Reference Package)"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+core:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "An entity with a shared mission, governance structure, or legal identity."@en .
+
+core:Technology a owl:Class ;
+    rdfs:label "Technology"@en .
+
+core:Product a owl:Class ;
+    rdfs:label "Product"@en .
+
+core:develops a owl:ObjectProperty ;
+    rdfs:label "develops"@en ;
+    rdfs:domain core:Organization ;
+    rdfs:range core:Technology .
+
+core:produces a owl:ObjectProperty ;
+    rdfs:label "produces"@en ;
+    rdfs:domain core:Organization ;
+    rdfs:range core:Product .
+
+core:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:domain core:Organization ;
+    rdfs:range xsd:string .

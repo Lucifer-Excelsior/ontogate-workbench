@@ -1,0 +1,7 @@
+PREFIX core: <https://example.org/industry-chain#>
+
+SELECT ?organization ?technology
+WHERE {
+  ?organization a core:Organization ;
+                core:develops ?technology .
+}

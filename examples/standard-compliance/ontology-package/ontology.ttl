@@ -1,0 +1,36 @@
+@prefix comp: <https://example.org/standard-compliance#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/standard-compliance>
+    a owl:Ontology ;
+    owl:versionIRI <https://example.org/standard-compliance/0.1.0> ;
+    dcterms:title "Standard Compliance Assessment Model (Reference Package)"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+comp:Standard a owl:Class ; rdfs:label "Standard"@en .
+comp:Requirement a owl:Class ; rdfs:label "Requirement"@en .
+comp:AssessedSystem a owl:Class ; rdfs:label "Assessed System"@en .
+comp:Assessment a owl:Class ; rdfs:label "Assessment"@en .
+
+comp:hasRequirement a owl:ObjectProperty ;
+    rdfs:label "has requirement"@en ;
+    rdfs:domain comp:Standard ; rdfs:range comp:Requirement .
+comp:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses"@en ;
+    rdfs:domain comp:Assessment ; rdfs:range comp:AssessedSystem .
+comp:againstRequirement a owl:ObjectProperty ;
+    rdfs:label "against requirement"@en ;
+    rdfs:domain comp:Assessment ; rdfs:range comp:Requirement .
+
+comp:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:domain comp:Standard ; rdfs:range xsd:string .
+comp:statement a owl:DatatypeProperty ;
+    rdfs:label "statement"@en ;
+    rdfs:domain comp:Requirement ; rdfs:range xsd:string .
+comp:conforms a owl:DatatypeProperty ;
+    rdfs:label "conforms"@en ;
+    rdfs:domain comp:Assessment ; rdfs:range xsd:boolean .

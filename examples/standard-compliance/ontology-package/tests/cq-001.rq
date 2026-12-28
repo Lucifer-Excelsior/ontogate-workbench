@@ -1,0 +1,7 @@
+PREFIX comp: <https://example.org/standard-compliance#>
+SELECT ?standard ?identifier ?requirement ?statement
+WHERE {
+  ?standard a comp:Standard ; comp:identifier ?identifier ; comp:hasRequirement ?requirement .
+  ?requirement comp:statement ?statement .
+}
+ORDER BY ?identifier

@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "ex": "https://example.org/interop#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": { "@id": "ex:name", "@container": "@language" },
+    "profile": "ex:profile",
+    "enabled": { "@id": "ex:enabled", "@type": "xsd:boolean" },
+    "level": { "@id": "ex:level", "@type": "xsd:integer" },
+    "assesses": { "@id": "ex:assesses", "@type": "@id" },
+    "conforms": { "@id": "ex:conforms", "@type": "xsd:boolean" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:platform-a",
+      "@type": "ex:AssessedSystem",
+      "name": { "zh-CN": "本体平台 A" },
+      "profile": { "enabled": true, "level": 1 }
+    },
+    {
+      "@id": "ex:assessment-1",
+      "@type": "ex:Assessment",
+      "assesses": "ex:platform-a",
+      "conforms": true
+    }
+  ]
+}

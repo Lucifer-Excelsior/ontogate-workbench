@@ -1,0 +1,8 @@
+PREFIX ex: <https://example.org/interop#>
+
+SELECT ?assessment ?system ?name
+WHERE {
+  ?assessment a ex:Assessment ; ex:assesses ?system .
+  ?system ex:name ?name .
+}
+ORDER BY ?assessment

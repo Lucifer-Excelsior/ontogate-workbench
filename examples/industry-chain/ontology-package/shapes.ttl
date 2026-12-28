@@ -1,0 +1,13 @@
+@prefix core: <https://example.org/industry-chain#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+core:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass core:Organization ;
+    sh:property [
+        sh:path core:identifier ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every Organization must declare at least one string identifier."@en
+    ] .

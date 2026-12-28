@@ -1,0 +1,25 @@
+{
+  "fixtureVersion": "1.0",
+  "sourceLicense": "Project-authored test material",
+  "requiredCandidateTypes": [
+    "CLASS",
+    "OBJECT_PROPERTY",
+    "DATATYPE_PROPERTY",
+    "SUBCLASS_OF",
+    "DEFINITION",
+    "SHACL"
+  ],
+  "requiredEvidenceLabels": [
+    "标准资料",
+    "责任主体",
+    "业务标准",
+    "规范文件",
+    "标准条款",
+    "标准编号"
+  ],
+  "locationExpectation": {
+    "addressable": true,
+    "allowedLocatorKinds": ["page", "paragraph", "line", "table-cell"]
+  }
+}
+

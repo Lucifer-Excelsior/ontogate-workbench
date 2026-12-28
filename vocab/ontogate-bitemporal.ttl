@@ -1,0 +1,80 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix time:     <http://www.w3.org/2006/time#> .
+@prefix ontogate: <https://w3id.org/ontogate-workbench/ns/bitemporal#> .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:created a owl:AnnotationProperty .
+dcterms:modified a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+prov:Entity a owl:Class .
+time:Interval a owl:Class .
+
+<https://w3id.org/ontogate-workbench/ns/bitemporal>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/ontogate-workbench/ns/bitemporal/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "OntoGate Bi-Temporal Fact Vocabulary"@en ;
+    dcterms:title "OntoGate Portable Bi-Temporal ABox Vocabulary"@en ;
+    dcterms:creator "Zheng Yin (China Academy of Information and Communications Technology)" ;
+    dcterms:created "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ;
+    dcterms:modified "2026-12-28T00:00:00Z"^^xsd:dateTimeStamp ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    vann:preferredNamespacePrefix "ontogate" ;
+    vann:preferredNamespaceUri "https://w3id.org/ontogate-workbench/ns/bitemporal#"^^xsd:anyURI ;
+    dcterms:description """Formal W3C OWL 2 DL / RDFS vocabulary defining the extension terms used in OntoGate's
+portable bi-temporal RDF export (`timeline.ttl`) and dual-plane materialization tombstones. Every asserted ABox
+fact occurrence in `timeline.ttl` is typed as an instance of `ontogate:BiTemporalFact`, `prov:Entity`, and
+RDF 1.1 `rdf:Statement`, pairing W3C PROV-O transaction time (`prov:generatedAtTime`, `prov:invalidatedAtTime`,
+`prov:wasGeneratedBy`) with W3C OWL-Time domain validity intervals (`time:hasTime` -> `time:Interval` ->
+`time:hasBeginning` / `time:hasEnd`).
+
+Note on W3C OWL 2 Reserved Vocabulary & Datatype Map Compliance:
+To remain strictly compliant with W3C OWL 2 Structural Specification §4.7 and §5.1 (which exclude `xsd:date` from
+the OWL 2 DL Datatype Map and reserve `rdf:Statement` from OWL 2 DL/EL class axioms), all vocabulary timestamps
+use `xsd:dateTimeStamp`, `ontogate:BiTemporalFact` subclasses `prov:Entity` in the TBox and links to `rdf:Statement`
+and `time:Interval` via `rdfs:seeAlso`, while exported ABox fact instances assert both `rdf:type rdf:Statement`
+and `rdf:type ontogate:BiTemporalFact` for direct RDF 1.1 / SPARQL 1.1 reification interoperability."""@en .
+
+ontogate:BiTemporalFact
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:seeAlso rdf:Statement , time:Interval ;
+    rdfs:isDefinedBy <https://w3id.org/ontogate-workbench/ns/bitemporal> ;
+    rdfs:label "Bi-Temporal Fact"@en ;
+    rdfs:comment """A single reified occurrence of an ABox assertion carrying both transaction-time provenance
+(via W3C PROV-O `prov:generatedAtTime`, optional `prov:invalidatedAtTime`, and `prov:wasGeneratedBy`)
+and domain validity-time bounds (via W3C OWL-Time `time:hasTime` referencing a `time:Interval`)."""@en .
+
+ontogate:revision
+    a owl:DatatypeProperty ;
+    rdfs:domain ontogate:BiTemporalFact ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/ontogate-workbench/ns/bitemporal> ;
+    rdfs:label "revision"@en ;
+    rdfs:comment "Content-addressed repository revision digest (e.g., sha256:...) in which this fact occurrence was recorded."@en .
+
+ontogate:supersededBy
+    a owl:ObjectProperty , owl:AsymmetricProperty , owl:IrreflexiveProperty ;
+    rdfs:domain ontogate:BiTemporalFact ;
+    rdfs:range ontogate:BiTemporalFact ;
+    rdfs:isDefinedBy <https://w3id.org/ontogate-workbench/ns/bitemporal> ;
+    rdfs:label "superseded by"@en ;
+    rdfs:comment "Links an invalidated BiTemporalFact occurrence to the newer BiTemporalFact occurrence that replaced it in transaction time."@en .
+
+ontogate:tombstonedAt
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTimeStamp ;
+    rdfs:isDefinedBy <https://w3id.org/ontogate-workbench/ns/bitemporal> ;
+    rdfs:label "tombstoned at"@en ;
+    rdfs:comment "UTC timestamp (xsd:dateTimeStamp) at which an upstream-deleted materialized entity was tombstoned under TOMBSTONE deletion policy."@en .

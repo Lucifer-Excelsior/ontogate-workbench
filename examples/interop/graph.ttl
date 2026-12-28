@@ -1,0 +1,15 @@
+@prefix ex: <https://example.org/interop#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:platform-a
+    a ex:AssessedSystem ;
+    ex:name "本体平台 A"@zh-CN ;
+    ex:profile [
+        ex:enabled true ;
+        ex:level "1"^^xsd:integer
+    ] .
+
+ex:assessment-1
+    a ex:Assessment ;
+    ex:assesses ex:platform-a ;
+    ex:conforms true .

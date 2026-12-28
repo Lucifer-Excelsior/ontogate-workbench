@@ -1,0 +1,12 @@
+{
+  "@context": {
+    "comp": "https://example.org/standard-compliance#",
+    "identifier": "comp:identifier",
+    "statement": "comp:statement",
+    "hasRequirement": { "@id": "comp:hasRequirement", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "https://example.org/standard/demo-001", "@type": "comp:Standard", "identifier": "ISO-IEC-27001-DEMO", "hasRequirement": "https://example.org/requirement/demo-001-r1" },
+    { "@id": "https://example.org/requirement/demo-001-r1", "@type": "comp:Requirement", "statement": "The assessed system shall retain traceable conformance evidence." }
+  ]
+}

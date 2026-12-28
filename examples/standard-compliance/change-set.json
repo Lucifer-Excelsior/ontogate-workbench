@@ -1,0 +1,14 @@
+{
+  "specVersion": "0.1",
+  "id": "urn:changeset:standard-compliance-0.1.0",
+  "projectId": "urn:project:standard-compliance",
+  "baseRevision": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "source": { "kind": "human", "actorId": "urn:user:compliance-modeler", "evidence": ["urn:cq:standard-compliance:001"] },
+  "createdAt": "2026-07-25T08:00:00Z",
+  "message": "Initialize core semantics for Standard, Requirement, and Assessment",
+  "operations": [
+    { "op": "createEntity", "entityType": "Class", "iri": "https://example.org/standard-compliance#Standard" },
+    { "op": "createEntity", "entityType": "Class", "iri": "https://example.org/standard-compliance#Requirement" },
+    { "op": "createEntity", "entityType": "Class", "iri": "https://example.org/standard-compliance#Assessment" }
+  ]
+}

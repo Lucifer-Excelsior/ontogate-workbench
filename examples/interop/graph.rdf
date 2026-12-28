@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:ex="https://example.org/interop#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <ex:AssessedSystem rdf:about="https://example.org/interop#platform-a">
+    <ex:name xml:lang="zh-CN">本体平台 A</ex:name>
+    <ex:profile>
+      <rdf:Description>
+        <ex:enabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ex:enabled>
+        <ex:level rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</ex:level>
+      </rdf:Description>
+    </ex:profile>
+  </ex:AssessedSystem>
+  <ex:Assessment rdf:about="https://example.org/interop#assessment-1">
+    <ex:assesses rdf:resource="https://example.org/interop#platform-a"/>
+    <ex:conforms rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ex:conforms>
+  </ex:Assessment>
+</rdf:RDF>

@@ -1,0 +1,57 @@
+{
+  "specVersion": "0.1",
+  "id": "https://w3id.org/ontogate-workbench/packages/industry-chain",
+  "name": {
+    "en": "Industry Chain Relationship Model (Reference Package)"
+  },
+  "version": "0.1.0",
+  "baseIri": "https://example.org/industry-chain#",
+  "versionIri": "https://example.org/industry-chain/0.1.0",
+  "createdAt": "2026-07-24T08:00:00Z",
+  "languages": [
+    "en"
+  ],
+  "profiles": [
+    "RDF-1.1",
+    "RDFS-1.1",
+    "OWL-2-EL",
+    "SHACL-1.0-Core",
+    "SPARQL-1.1"
+  ],
+  "entrypoints": {
+    "ontology": "ontology.ttl",
+    "shapes": "shapes.ttl",
+    "examples": "examples.jsonld",
+    "provenance": "provenance.ttl",
+    "tests": [
+      "tests/cq-001.rq"
+    ],
+    "timeline": "timeline.ttl"
+  },
+  "dependencies": [],
+  "integrity": {
+    "ontology.ttl": "9806a4f0c4d8491d706148da55d263cbbb99e3302f1868611c31897e9fd158d7",
+    "shapes.ttl": "c9c861222a6d671fea7659d0373f9f6c53c4d5a55dfedb9983301c8087a9144e",
+    "examples.jsonld": "b7a0f4d6bb829e6bfdf34357a17bd25ce3a331f3854fe15a9e2953839f65c49b",
+    "provenance.ttl": "5b8f1474c7488dd0149df4f00d639b8d8e23947d5868d018412cc9d0ec2e0d7a",
+    "tests/cq-001.rq": "e583abe2bfc5d184c0f302c1c71e86ca04da861dec7cb53512eb63bb5b62da95",
+    "timeline.ttl": "df33d7ffd9b6c4323bc8314996b01a88d7443e4fb6c33b05ebcb030044bd53bf"
+  },
+  "provenance": {
+    "generatedBy": "urn:service:ontogate-api",
+    "changeSet": "urn:changeset:demo-0.1.0",
+    "approvedBy": [
+      "urn:user:reviewer-demo"
+    ]
+  },
+  "qualityEvidence": {
+    "runId": "urn:quality-run:industry-chain-0.1.0",
+    "policyId": "urn:quality-policy:default-owl2el-shacl",
+    "policyVersion": 1,
+    "status": "PASSED",
+    "blockerCount": 0,
+    "warningCount": 0,
+    "waivedCount": 0,
+    "findingsSha256": "sha256:5ff34ea81bf274048b476f16c9346c550fdc2eab6dc6ff54af69fa8df66494ef"
+  }
+}

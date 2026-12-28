@@ -1,0 +1,33 @@
+{
+  "specVersion": "0.1",
+  "id": "urn:changeset:demo-0.1.0",
+  "projectId": "urn:project:industry-chain",
+  "baseRevision": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "source": {
+    "kind": "human",
+    "actorId": "urn:user:lin",
+    "evidence": ["urn:cq:001"]
+  },
+  "createdAt": "2026-07-24T08:00:00Z",
+  "message": "Add Organization, Technology, and R&D domain axioms",
+  "operations": [
+    {
+      "op": "createEntity",
+      "entityType": "Class",
+      "iri": "https://example.org/industry-chain#Organization"
+    },
+    {
+      "op": "createEntity",
+      "entityType": "Class",
+      "iri": "https://example.org/industry-chain#Technology"
+    },
+    {
+      "op": "addAxiom",
+      "axiom": {
+        "type": "ObjectPropertyDomain",
+        "property": "https://example.org/industry-chain#develops",
+        "domain": { "kind": "Class", "iri": "https://example.org/industry-chain#Organization" }
+      }
+    }
+  ]
+}

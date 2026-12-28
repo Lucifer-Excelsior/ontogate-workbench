@@ -1,0 +1,8 @@
+<https://example.org/interop#platform-a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/interop#AssessedSystem> .
+<https://example.org/interop#platform-a> <https://example.org/interop#name> "本体平台 A"@zh-CN .
+<https://example.org/interop#platform-a> <https://example.org/interop#profile> _:profile .
+_:profile <https://example.org/interop#enabled> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:profile <https://example.org/interop#level> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/interop#assessment-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/interop#Assessment> .
+<https://example.org/interop#assessment-1> <https://example.org/interop#assesses> <https://example.org/interop#platform-a> .
+<https://example.org/interop#assessment-1> <https://example.org/interop#conforms> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .

@@ -1,0 +1,27 @@
+@prefix ex: <https://example.org/interop#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:AssessedSystemShape
+    a sh:NodeShape ;
+    sh:targetClass ex:AssessedSystem ;
+    sh:property [
+        sh:path ex:name ;
+        sh:minCount 1 ;
+        sh:uniqueLang true
+    ] ;
+    sh:property [
+        sh:path ( ex:profile ex:level ) ;
+        sh:minCount 1 ;
+        sh:datatype xsd:integer
+    ] .
+
+ex:AssessmentShape
+    a sh:NodeShape ;
+    sh:targetClass ex:Assessment ;
+    sh:property [
+        sh:path ex:assesses ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ex:AssessedSystem
+    ] .

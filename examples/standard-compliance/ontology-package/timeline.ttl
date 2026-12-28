@@ -1,0 +1,28 @@
+@prefix comp: <https://example.org/standard-compliance#> .
+@prefix ontogate: <https://w3id.org/ontogate-workbench/ns/bitemporal#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:changeset:standard-compliance-0.1.0>
+    a prov:Activity ;
+    prov:endedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTime .
+
+<urn:timeline:fact:standard-compliance-001>
+    a rdf:Statement , ontogate:BiTemporalFact , prov:Entity ;
+    rdf:subject <https://example.org/standard/demo-001> ;
+    rdf:predicate comp:identifier ;
+    rdf:object "ISO-IEC-27001-DEMO"^^xsd:string ;
+    prov:generatedAtTime "2026-07-25T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy <urn:changeset:standard-compliance-0.1.0> ;
+    ontogate:revision "sha256:0000000000000000000000000000000000000000000000000000000000000002" ;
+    time:hasTime <urn:timeline:fact:standard-compliance-001#interval> .
+
+<urn:timeline:fact:standard-compliance-001#interval>
+    a time:Interval ;
+    time:hasBeginning <urn:timeline:fact:standard-compliance-001#begin> .
+
+<urn:timeline:fact:standard-compliance-001#begin>
+    a time:Instant ;
+    time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp .

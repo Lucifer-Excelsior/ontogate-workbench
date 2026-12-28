@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/industry-chain/0.1.0>
+    a prov:Entity ;
+    dcterms:title "Industry Chain Relationship Model Release 0.1.0"@en ;
+    prov:wasGeneratedBy <urn:activity:release-demo-0.1.0> .
+
+<urn:activity:release-demo-0.1.0>
+    a prov:Activity ;
+    prov:endedAtTime "2026-07-24T08:00:00Z"^^xsd:dateTime .
