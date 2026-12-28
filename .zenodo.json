@@ -1,0 +1,53 @@
+{
+  "title": "OntoGate: An Open-Source Workbench for Governed Ontology Engineering, Bi-Temporal Fact Tracking, and Read-Only MCP Runtime",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "description": "OntoGate is an open-source, local-first workbench for governed ontology engineering and reproducible agent consumption. Built on Apache Jena (ARQ, SHACL, TDB2), OWL API, and the ELK 0.6.0 OWL 2 EL reasoner, it unifies non-writing AI/document proposals, layered pre-commit consistency/coherency/SHACL/bi-temporal conflict gates, portable W3C bi-temporal ABox timelines and revision provenance vocabularies (RDF 1.1 Reification + PROV-O + OWL-Time), deterministic 2-hop TBox graph analytics, immutable SHA-256 W3C Ontology Packages, and a role- and quota-governed read-only Model Context Protocol (MCP) runtime.",
+  "creators": [
+    {
+      "name": "Yin, Zheng",
+      "affiliation": "China Academy of Information and Communications Technology (CAICT)"
+    }
+  ],
+  "keywords": [
+    "ontology engineering",
+    "OWL 2 EL",
+    "SHACL",
+    "bi-temporal knowledge graph",
+    "PROV-O",
+    "provenance vocabulary",
+    "OWL-Time",
+    "Model Context Protocol",
+    "Apache Jena",
+    "semantic web"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/Lucifer-Excelsior/ontogate-workbench",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://w3id.org/ontogate-workbench",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://w3id.org/ontogate-workbench/ns/bitemporal",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://w3id.org/ontogate-workbench/ns/provenance",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+OntoGate: Governed Ontology Engineering Workbench
+Copyright 2026 Zheng Yin (China Academy of Information and Communications Technology)
+
+This product includes software developed by Zheng Yin (CAICT) and contributors and is licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+This repository bundles unmodified, open-licensed third-party benchmark ontologies
+under examples/benchmarks/ for offline empirical reproducibility:
+  - W3C PROV-O (prov-o.ttl) — W3C Software and Document License (Copyright W3C)
+  - W3C/OGC SOSA & SSN (sosa.ttl, ssn.ttl) — W3C Software and Document License & OGC Software License
+  - Manchester University Pizza Ontology (pizza.owl) — CC BY 3.0, University of Manchester
+    (Alan Rector, Nick Drummond, Matthew Horridge, Jeremy Rogers, Holger Knublauch,
+    Robert Stevens, Hai Wang, Chris Wroe)
+  - OBO Foundry Symptom Ontology (symp.owl) & Relation Ontology (ro.owl) — CC0 1.0 Public Domain Dedication
+
+Studio Web bundles self-hosted Geist Sans and Geist Mono webfonts under studio-web/public/fonts/
+licensed under the SIL Open Font License 1.1 (Copyright Vercel, Inc.; see studio-web/public/fonts/OFL-1.1.txt).
+
+The ontogate-api Alpine container runtime installs fontconfig and ttf-dejavu (Bitstream Vera / DejaVu Fonts License)
+for headless PDF/document evidence rendering. See THIRD_PARTY_LICENSES.md for complete dependency attributions.
