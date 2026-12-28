@@ -27,27 +27,9 @@
   "related_identifiers": [
     {
       "scheme": "url",
-      "identifier": "https://github.com/Lucifer-Excelsior/ontogate-workbench",
+      "identifier": "https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.0",
       "relation": "isSupplementTo",
       "resource_type": "software"
-    },
-    {
-      "scheme": "url",
-      "identifier": "https://w3id.org/ontogate-workbench",
-      "relation": "isIdenticalTo",
-      "resource_type": "software"
-    },
-    {
-      "scheme": "url",
-      "identifier": "https://w3id.org/ontogate-workbench/ns/bitemporal",
-      "relation": "isDocumentedBy",
-      "resource_type": "other"
-    },
-    {
-      "scheme": "url",
-      "identifier": "https://w3id.org/ontogate-workbench/ns/provenance",
-      "relation": "isDocumentedBy",
-      "resource_type": "other"
     }
   ]
 }

@@ -3,6 +3,7 @@
 **An Open-Source Workbench for Governed Ontology Engineering, Bi-Temporal Fact Tracking, and Read-Only MCP Runtime**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![OntoGate CI](https://github.com/Lucifer-Excelsior/ontogate-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Lucifer-Excelsior/ontogate-workbench/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25711316.svg)](https://doi.org/10.5281/zenodo.25711316)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](./services/ontogate-api/pom.xml)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](./package.json)
@@ -32,13 +33,13 @@
 | Nr. | Code Metadata Description | OntoGate Specification |
 | :---: | :--- | :--- |
 | **C1** | Current code version | `v1.0.0` |
-| **C2** | Permanent link to code/repository used for this code version | `https://github.com/Lucifer-Excelsior/ontogate-workbench` *(see `repository-code` in [`CITATION.cff`](./CITATION.cff))* |
-| **C3** | Permanent link to Reproducible Capsule / archival DOI | [`10.5281/zenodo.25711316`](https://doi.org/10.5281/zenodo.25711316) *(version `v1.0.0`; concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315))*, GitHub Release `v1.0.0` (`https://github.com/Lucifer-Excelsior/ontogate-workbench/releases/tag/v1.0.0`), & FAIR PURL `https://w3id.org/ontogate-workbench` ([`docs/w3id/.htaccess`](./docs/w3id/.htaccess)) |
+| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25711316`](https://doi.org/10.5281/zenodo.25711316) *(Zenodo archival snapshot of tag [`v1.0.0`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.0); concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315))* |
+| **C3** | Permanent link to Reproducible Capsule | `None` *(reproducible locally via zero-API-key Docker Compose; FAIR `w3id.org` PURL namespace pending [`perma-id/w3id.org#7687`](https://github.com/perma-id/w3id.org/pull/7687))* |
 | **C4** | Legal Code License | Apache License 2.0 (`Apache-2.0`) |
 | **C5** | Code versioning system used | `git` |
-| **C6** | Software code languages, tools, and services used | Java 21 (Spring Boot 3.5, Apache Jena 6.1 ARQ/SHACL/TDB2, OWL API 5.5, ELK 0.6.0, Flyway), TypeScript / React 19 (Next/Vinext), Node.js 22 (`@modelcontextprotocol/sdk`), Python 3.12+ (`rdflib`, `owlrl`, `pyshacl`), PostgreSQL 17, Docker Compose |
-| **C7** | Compilation requirements, operating environments & dependencies | Linux, macOS, or Windows (WSL2); Docker 24+ & Docker Compose v2 (or JDK 21 + Maven 3.9 + Node.js >= 22.13 + PostgreSQL 17 + Python 3.12) |
-| **C8** | Link to developer documentation / manual | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`contracts/platform-api.openapi.yaml`](./contracts/platform-api.openapi.yaml), [`SECURITY.md`](./SECURITY.md) |
+| **C6** | Software code languages, tools, and services used | Java 21 (Spring Boot 3.5.16, Apache Jena 6.1.0 ARQ/SHACL/TDB2, OWL API 5.5.1, ELK 0.6.0, Flyway), TypeScript / React 19 (Next/Vinext), Node.js 22 (`@modelcontextprotocol/sdk`), Python 3.12+ (`rdflib`, `owlrl`, `pyshacl`), PostgreSQL 17.10, Docker Compose |
+| **C7** | Compilation requirements, operating environments & dependencies | Linux, macOS, or Windows (WSL2); Docker 24+ & Docker Compose v2 (or JDK 21 + Maven 3.9 + Node.js >= 22.13 + PostgreSQL 17 + Python 3.12+) |
+| **C8** | If available, link to developer documentation/manual | [`README.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/README.md), [`docs/ARCHITECTURE.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/docs/ARCHITECTURE.md), [`contracts/platform-api.openapi.yaml`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/contracts/platform-api.openapi.yaml), [`SECURITY.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/SECURITY.md) |
 | **C9** | Support email for questions | `yinzheng@caict.ac.cn` (Zheng Yin, CAICT) & GitHub Issues (`https://github.com/Lucifer-Excelsior/ontogate-workbench/issues`) |
 
 ---
@@ -121,6 +122,14 @@ ontogate/
 | Open-Source License & Local-First Zero-Key Setup | BSD-2-Clause | BSD-2-Clause | BSD-3-Clause | BSD-3-Clause | Apache-2.0 | EDL-1.0 (BSD-3-Clause) / Apache-2.0 | Apache-2.0 | Proprietary | **Apache-2.0 · Zero API Keys** |
 
 *(Positioning against Semantic Web infrastructure baselines: Command-line pipelines such as **ROBOT / ODK** excel at batch OBO release automation, full OWL 2 DL HermiT reasoning, and SPARQL/`pySHACL` quality reports; **VocBench 3** provides mature collaborative SKOS/OWL editorial workflows with staging moderation backed by RDF4J `ShaclSail` or GraphDB OWL-RL/QL; **LinkML + OntoGPT/OAK** offers schema-first modeling and CLI extraction; **TerminusDB** provides Git-like branch/commit document-graph versioning and WOQL schema gates; and storage engines such as **Eclipse RDF4J `ShaclSail` / Ontotext GraphDB** and **Apache Jena Fuseki + Delta (`RDFPatch`)** enforce transactional store-level SHACL constraints or patch logs at cluster scale. OntoGate complements these ecosystems by unifying **interactive 6-stage authoring, pre-commit 4-state ELK TBox coherency + OWL-RL/EL fixpoint SHACL parity, dual-interval (`valid` × `recorded`) portable W3C bi-temporal ABox timelines, non-writing AI/document proposal review, and role/masking/quota-governed read-only MCP agent consumption** in a single local-first workbench.)*
+
+---
+
+## Workbench Preview
+
+| Stage 02 — Governed OWL/SHACL Authoring & Live TBox Topology | Stage 05 — Four-State ELK 0.6.0 & Fixpoint SHACL Quality Gate |
+| :---: | :---: |
+| ![OntoGate Stage 02 Ontology Studio](./docs/images/studio-ontology.png) | ![OntoGate Stage 05 Verification & CQ Quality Gate](./docs/images/studio-quality-gate.png) |
 
 ---
 

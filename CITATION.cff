@@ -14,7 +14,7 @@ identifiers:
     description: "Zenodo concept DOI representing all versions of OntoGate"
 license: Apache-2.0
 repository-code: "https://github.com/Lucifer-Excelsior/ontogate-workbench"
-url: "https://w3id.org/ontogate-workbench"
+url: "https://github.com/Lucifer-Excelsior/ontogate-workbench"
 authors:
   - family-names: "Yin"
     given-names: "Zheng"

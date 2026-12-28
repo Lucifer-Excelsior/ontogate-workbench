@@ -33,4 +33,4 @@ Because Apache `mod_rewrite` evaluates stateless regular-expression conditions r
 
 - **Maintainer**: Zheng Yin (China Academy of Information and Communications Technology (CAICT)) — GitHub `@Lucifer-Excelsior` · Email `yinzheng@caict.ac.cn`
 - **Source Repository**: `https://github.com/Lucifer-Excelsior/ontogate-workbench` (release tag `v1.0.0`)
-- **Upstream Registration Path**: `ontogate-workbench/.htaccess` and `ontogate-workbench/README.md` in `https://github.com/perma-id/w3id.org`
+- **Upstream Registration Path**: `ids/ontogate-workbench/.htaccess` and `ids/ontogate-workbench/README.md` in `https://github.com/perma-id/w3id.org` (submitted via PR [`perma-id/w3id.org#7687`](https://github.com/perma-id/w3id.org/pull/7687))
