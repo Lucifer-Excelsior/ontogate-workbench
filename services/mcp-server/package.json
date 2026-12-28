@@ -1,0 +1,21 @@
+{
+  "name": "@ontogate-workbench/mcp-server",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Model Context Protocol (MCP) server for published OntoGate tools",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/stdio.mjs",
+    "start:http": "node src/http.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:platform": "node scripts/real-platform-acceptance.mjs",
+    "test:http": "node scripts/http-acceptance.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}
