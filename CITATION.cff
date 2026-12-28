@@ -4,6 +4,14 @@ message: "If you use OntoGate in your research or engineering workflows, please 
 type: software
 version: "1.0.0"
 date-released: "2026-12-28"
+doi: "10.5281/zenodo.25711316"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25711316"
+    description: "Zenodo archival DOI for OntoGate v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25711315"
+    description: "Zenodo concept DOI representing all versions of OntoGate"
 license: Apache-2.0
 repository-code: "https://github.com/Lucifer-Excelsior/ontogate-workbench"
 url: "https://w3id.org/ontogate-workbench"

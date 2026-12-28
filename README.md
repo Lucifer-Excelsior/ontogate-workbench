@@ -3,6 +3,7 @@
 **An Open-Source Workbench for Governed Ontology Engineering, Bi-Temporal Fact Tracking, and Read-Only MCP Runtime**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25711316.svg)](https://doi.org/10.5281/zenodo.25711316)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](./services/ontogate-api/pom.xml)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](./package.json)
 [![W3C Standards](https://img.shields.io/badge/W3C-RDF%201.1%20%7C%20OWL%202%20EL%20%7C%20SHACL%20%7C%20SPARQL%201.1%20%7C%20PROV--O%20%7C%20OWL--Time-0ea5e9.svg)](#architecture)
@@ -32,7 +33,7 @@
 | :---: | :--- | :--- |
 | **C1** | Current code version | `v1.0.0` |
 | **C2** | Permanent link to code/repository used for this code version | `https://github.com/Lucifer-Excelsior/ontogate-workbench` *(see `repository-code` in [`CITATION.cff`](./CITATION.cff))* |
-| **C3** | Permanent link to Reproducible Capsule / archival DOI | GitHub Release `v1.0.0` (`https://github.com/Lucifer-Excelsior/ontogate-workbench/releases/tag/v1.0.0`), Zenodo archival descriptor ([`.zenodo.json`](./.zenodo.json)), & FAIR PURL `https://w3id.org/ontogate-workbench` ([`docs/w3id/.htaccess`](./docs/w3id/.htaccess)) |
+| **C3** | Permanent link to Reproducible Capsule / archival DOI | [`10.5281/zenodo.25711316`](https://doi.org/10.5281/zenodo.25711316) *(version `v1.0.0`; concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315))*, GitHub Release `v1.0.0` (`https://github.com/Lucifer-Excelsior/ontogate-workbench/releases/tag/v1.0.0`), & FAIR PURL `https://w3id.org/ontogate-workbench` ([`docs/w3id/.htaccess`](./docs/w3id/.htaccess)) |
 | **C4** | Legal Code License | Apache License 2.0 (`Apache-2.0`) |
 | **C5** | Code versioning system used | `git` |
 | **C6** | Software code languages, tools, and services used | Java 21 (Spring Boot 3.5, Apache Jena 6.1 ARQ/SHACL/TDB2, OWL API 5.5, ELK 0.6.0, Flyway), TypeScript / React 19 (Next/Vinext), Node.js 22 (`@modelcontextprotocol/sdk`), Python 3.12+ (`rdflib`, `owlrl`, `pyshacl`), PostgreSQL 17, Docker Compose |
@@ -315,7 +316,7 @@ OntoGate's REST API is specified in [`contracts/platform-api.openapi.yaml`](./co
 
 ## Citation
 
-If you use OntoGate in academic research, please cite it via [CITATION.cff](./CITATION.cff).
+If you use OntoGate in academic research, please cite it via [CITATION.cff](./CITATION.cff) or Zenodo DOI [`10.5281/zenodo.25711316`](https://doi.org/10.5281/zenodo.25711316) (concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315)).
 
 ## Contributing & Security
 
