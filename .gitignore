@@ -1,0 +1,42 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Java / Maven
+services/ontogate-api/target/
+services/ontogate-api/build/
+*.jar
+*.war
+
+# Node / Web
+node_modules/
+studio-web/.next/
+studio-web/.vinext/
+studio-web/.wrangler/
+studio-web/dist/
+studio-web/build/
+studio-web/tsconfig.tsbuildinfo
+studio-web/next-env.d.ts
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local runtime & verification output
+build/
+output/
+.playwright-cli/
+.ci-cache/

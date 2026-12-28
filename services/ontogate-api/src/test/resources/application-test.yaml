@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ontology-platform-${random.uuid};MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: true
+ontology:
+  platform:
+    release-directory: target/test-releases/run-${random.uuid}
+    dataset-directory: target/test-data/tdb2-${random.uuid}
+    security:
+      require-actor-header: true
+    connectors:
+      allow-embedded: true
+      allow-private-network: true
+      secrets:
+        TEST_H2: ""
+        TEST_PG: "${SPRING_DATASOURCE_PASSWORD:ontogate-local-dev}"
+        TEST_MODEL: "test-bearer-secret"
+    materialization:
+      scheduler-enabled: false
+    reconciliation:
+      scheduler-enabled: false

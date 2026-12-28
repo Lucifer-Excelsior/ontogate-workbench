@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${ONTOLOGY_DB_POOL_SIZE:20}
+      minimum-idle: 2
+      connection-timeout: 10000
+      validation-timeout: 3000
+      max-lifetime: 1800000
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+server:
+  shutdown: graceful
+  forward-headers-strategy: ${ONTOLOGY_FORWARD_HEADERS_STRATEGY:none}
+  compression:
+    enabled: true
+    min-response-size: 1024
+  tomcat:
+    threads:
+      max: ${ONTOLOGY_HTTP_MAX_THREADS:100}
+      min-spare: 10
+    max-connections: ${ONTOLOGY_HTTP_MAX_CONNECTIONS:2048}
+
+logging:
+  level:
+    root: INFO
+    org.apache.jena: WARN
+    org.semanticweb.elk: WARN

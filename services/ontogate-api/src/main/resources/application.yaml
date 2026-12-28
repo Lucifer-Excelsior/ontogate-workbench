@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: ontogate-api
+  servlet:
+    multipart:
+      max-file-size: ${ONTOLOGY_DOCUMENT_MAX_FILE_SIZE:20MB}
+      max-request-size: ${ONTOLOGY_DOCUMENT_MAX_REQUEST_SIZE:21MB}
+  datasource:
+    url: ${ONTOLOGY_DATABASE_URL:jdbc:postgresql://localhost:5432/ontogate}
+    username: ${ONTOLOGY_DATABASE_USER:ontogate}
+    password: ${ONTOLOGY_DATABASE_PASSWORD:ontogate}
+    hikari:
+      maximum-pool-size: ${ONTOLOGY_DB_POOL_SIZE:20}
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: ${ONTOLOGY_FORWARD_HEADERS_STRATEGY:none}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force-request: true
+
+management:
+  server:
+    port: ${ONTOLOGY_MANAGEMENT_PORT:9091}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+ontology:
+  platform:
+    default-governance-tier: ${ONTOLOGY_DEFAULT_GOVERNANCE_TIER:STANDARD}
+    release-directory: ${ONTOLOGY_RELEASE_DIR:build/releases}
+    dataset-directory: ${ONTOLOGY_DATASET_DIR:build/data/tdb2}
+    readiness:
+      minimum-release-free-bytes: ${ONTOLOGY_READINESS_MINIMUM_RELEASE_FREE_BYTES:268435456}
+    security:
+      deployment-mode: ${ONTOLOGY_DEPLOYMENT_MODE:LOCAL}
+      identity-mode: ${ONTOLOGY_IDENTITY_MODE:LOCAL}
+      require-actor-header: ${ONTOLOGY_REQUIRE_ACTOR_HEADER:true}
+      gateway-token: ${ONTOLOGY_GATEWAY_TOKEN:}
+      secret-provider: ${ONTOLOGY_SECRET_PROVIDER:ENVIRONMENT}
+      secret-file-directory: ${ONTOLOGY_SECRET_FILE_DIRECTORY:/run/secrets/ontology-connectors}
+      allow-environment-secrets-in-production: ${ONTOLOGY_ALLOW_ENVIRONMENT_SECRETS_IN_PRODUCTION:false}
+      bootstrap-enabled: ${ONTOLOGY_BOOTSTRAP_ENABLED:true}
+      session-cookie-name: ${ONTOLOGY_SESSION_COOKIE_NAME:ontogate_session}
+      allowed-origins: ${ONTOLOGY_ALLOWED_ORIGINS:http://localhost:3100,http://127.0.0.1:3100}
+      oidc:
+        enabled: ${ONTOLOGY_OIDC_ENABLED:false}
+        jwks-uri: ${ONTOLOGY_OIDC_JWKS_URI:}
+        issuer: ${ONTOLOGY_OIDC_ISSUER:}
+        audience: ${ONTOLOGY_OIDC_AUDIENCE:}
+        actor-id-claim: ${ONTOLOGY_OIDC_ACTOR_ID_CLAIM:sub}
+        display-name-claim: ${ONTOLOGY_OIDC_DISPLAY_NAME_CLAIM:name}
+        tenant-id-claim: ${ONTOLOGY_OIDC_TENANT_ID_CLAIM:tenant_id}
+        organization-id-claim: ${ONTOLOGY_OIDC_ORGANIZATION_ID_CLAIM:organization_id}
+        clock-skew-seconds: ${ONTOLOGY_OIDC_CLOCK_SKEW_SECONDS:30}
+        maximum-token-age-seconds: ${ONTOLOGY_OIDC_MAXIMUM_TOKEN_AGE_SECONDS:300}
+        replay-cache-entries: ${ONTOLOGY_OIDC_REPLAY_CACHE_ENTRIES:10000}
+        allow-insecure-jwks-uri: ${ONTOLOGY_OIDC_ALLOW_INSECURE_JWKS_URI:false}
+    connectors:
+      allow-private-network: ${ONTOLOGY_CONNECTORS_ALLOW_PRIVATE_NETWORK:false}
+      allow-embedded: ${ONTOLOGY_CONNECTORS_ALLOW_EMBEDDED:false}
+      maximum-document-bytes: ${ONTOLOGY_CONNECTORS_MAX_DOCUMENT_BYTES:1048576}
+    materialization:
+      maximum-response-bytes: ${ONTOLOGY_MATERIALIZATION_MAX_RESPONSE_BYTES:2097152}
+      scheduler-enabled: ${ONTOLOGY_MATERIALIZATION_SCHEDULER_ENABLED:true}
+      scheduler-poll-ms: ${ONTOLOGY_MATERIALIZATION_SCHEDULER_POLL_MS:5000}
+      lock-lease-seconds: ${ONTOLOGY_MATERIALIZATION_LOCK_LEASE_SECONDS:120}
+      lock-heartbeat-seconds: ${ONTOLOGY_MATERIALIZATION_LOCK_HEARTBEAT_SECONDS:30}
+    reconciliation:
+      poll-ms: ${ONTOLOGY_RECONCILIATION_POLL_MS:3600000}
+      scheduler-enabled: ${ONTOLOGY_RECONCILIATION_SCHEDULER_ENABLED:true}
+    documents:
+      maximum-bytes: ${ONTOLOGY_DOCUMENT_MAX_BYTES:20971520}

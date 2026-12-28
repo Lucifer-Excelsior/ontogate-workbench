@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1",
+  "evidenceVocabulary": ["LIVE", "CONTRACT_ONLY", "PLANNED"],
+  "connectors": [
+    {
+      "manifestVersion": "1.1", "connectorKind": "POSTGRESQL", "displayName": "PostgreSQL", "family": "DATABASE",
+      "executionLevel": "LIVE", "maturity": "GA", "certificationLevel": "LOCAL_RUNTIME_VERIFIED",
+      "resourceTypes": ["DATABASE"], "endpointSchemes": ["jdbc:postgresql"],
+      "credentialPolicy": {"referenceOnly": true, "required": true, "supportedAuthTypes": ["NONE"]},
+      "capabilities": {"test": true, "discover": true, "health": true, "drift": true, "paginationStrategies": ["SINGLE"], "rateLimit": {"supported": true, "configurable": true, "responseHeaderAware": false}},
+      "configurationFields": [
+        {"name":"username","valueType":"STRING","required":true,"credentialReference":false,"description":"Database login name"},
+        {"name":"credentialAlias","valueType":"CREDENTIAL_REFERENCE","required":true,"credentialReference":true,"description":"Runtime-resolved credential alias"},
+        {"name":"databaseName","valueType":"STRING","required":false,"credentialReference":false,"description":"Database or catalog"},
+        {"name":"schemaName","valueType":"STRING","required":false,"credentialReference":false,"description":"Schema filter"},
+        {"name":"connectTimeoutSeconds","valueType":"INTEGER","required":true,"credentialReference":false,"description":"Connection timeout"}
+      ],
+      "implementation": "DatabaseConnectorService", "evidenceRefs": ["output/acceptance/connector-journeys-v1.json#postgresql-local"],
+      "limitations": ["Self-tested against the local PostgreSQL 17 compose runtime; not a vendor certification."]
+    },
+    {
+      "manifestVersion": "1.1", "connectorKind": "HTTP_OPENAPI", "displayName": "HTTP / OpenAPI", "family": "HTTP",
+      "executionLevel": "LIVE", "maturity": "GA", "certificationLevel": "LOCAL_RUNTIME_VERIFIED",
+      "resourceTypes": ["API", "BUSINESS_SYSTEM"], "endpointSchemes": ["http", "https"],
+      "credentialPolicy": {"referenceOnly": true, "required": false, "supportedAuthTypes": ["NONE", "BASIC", "BEARER", "API_KEY"]},
+      "capabilities": {"test": true, "discover": true, "health": true, "drift": true, "paginationStrategies": ["SINGLE", "OFFSET"], "rateLimit": {"supported": true,"configurable": true,"responseHeaderAware": false}},
+      "configurationFields": [
+        {"name":"openapiUrl","valueType":"URI","required":false,"credentialReference":false,"description":"OpenAPI document URL"},
+        {"name":"credentialAlias","valueType":"CREDENTIAL_REFERENCE","required":false,"credentialReference":true,"description":"Runtime-resolved credential alias"},
+        {"name":"connectTimeoutSeconds","valueType":"INTEGER","required":true,"credentialReference":false,"description":"Connection timeout"}
+      ],
+      "implementation": "DataSourceService + ResourceDiscoveryService", "evidenceRefs": ["output/acceptance/connector-journeys-v1.json#http-openapi-local"],
+      "limitations": ["Redirects are rejected; private network targets are disabled by default.", "Response-header-aware rate limiting is not implemented."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"MYSQL","displayName":"MySQL","family":"DATABASE","executionLevel":"LIVE","maturity":"GA","certificationLevel":"LOCAL_RUNTIME_VERIFIED",
+      "resourceTypes":["DATABASE"],"endpointSchemes":["jdbc:mysql"],"credentialPolicy":{"referenceOnly":true,"required":true,"supportedAuthTypes":["NONE"]},
+      "capabilities":{"test":true,"discover":true,"health":true,"drift":true,"paginationStrategies":["SINGLE"],"rateLimit":{"supported":true,"configurable":true,"responseHeaderAware":false}},
+      "configurationFields":[{"name":"username","valueType":"STRING","required":true,"credentialReference":false,"description":"Database login name"},{"name":"credentialAlias","valueType":"CREDENTIAL_REFERENCE","required":true,"credentialReference":true,"description":"Runtime-resolved credential alias"}],
+      "implementation":"DatabaseConnectorService","evidenceRefs":["output/acceptance/mysql8-product-journey-v1.json#mysql8-isolated-local"],"limitations":["Self-tested against an isolated MySQL 8.4 Compose runtime; not a vendor certification."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"FILE_CSV","displayName":"CSV file","family":"FILE","executionLevel":"CONTRACT_ONLY","maturity":"BETA","certificationLevel":"FIXTURE_CONTRACT_VERIFIED",
+      "resourceTypes":["FILE"],"endpointSchemes":["file"],"credentialPolicy":{"referenceOnly":true,"required":false,"supportedAuthTypes":["NONE"]},
+      "capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],
+      "implementation":"Fixture parser only","evidenceRefs":["output/acceptance/connector-journeys-v1.json#file-csv-local"],"limitations":["No product connection, discovery, mapping or materialization runtime; excluded from LIVE scoring."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"DOCUMENT_IMPORT","displayName":"Document import","family":"FILE","executionLevel":"CONTRACT_ONLY","maturity":"BETA","certificationLevel":"PRODUCT_IMPORT_TESTED",
+      "resourceTypes":["DOCUMENT"],"endpointSchemes":["file"],"credentialPolicy":{"referenceOnly":true,"required":false,"supportedAuthTypes":["NONE"]},
+      "capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],
+      "implementation":"DocumentParserService","evidenceRefs":["services/ontogate-api/src/test/java/io/ontogate/ontology/api/DocumentEvidenceIntegrationTest.java"],"limitations":["Upload/import is tested; it is not a continuously connected source runtime."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"RDF_FILE","displayName":"RDF file import","family":"RDF","executionLevel":"CONTRACT_ONLY","maturity":"BETA","certificationLevel":"PRODUCT_IMPORT_TESTED",
+      "resourceTypes":["FILE","KNOWLEDGE_BASE"],"endpointSchemes":["file"],"credentialPolicy":{"referenceOnly":true,"required":false,"supportedAuthTypes":["NONE"]},
+      "capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],
+      "implementation":"OntologyImportService","evidenceRefs":["output/acceptance/standards-interoperability-v1.json"],"limitations":["Bounded import and round-trip only; not a live RDF source connector."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"SPARQL_ENDPOINT","displayName":"SPARQL endpoint","family":"RDF","executionLevel":"LIVE","maturity":"BETA","certificationLevel":"LOCAL_RUNTIME_VERIFIED",
+      "resourceTypes":["KNOWLEDGE_BASE","API"],"endpointSchemes":["http","https"],"credentialPolicy":{"referenceOnly":true,"required":false,"supportedAuthTypes":["NONE","BASIC","BEARER","API_KEY"]},
+      "capabilities":{"test":true,"discover":true,"health":true,"drift":false,"paginationStrategies":["SINGLE"],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},
+      "configurationFields":[{"name":"username","valueType":"STRING","required":false,"credentialReference":false,"description":"Basic-auth user name"},{"name":"credentialAlias","valueType":"CREDENTIAL_REFERENCE","required":false,"credentialReference":true,"description":"Optional runtime-resolved BASIC, bearer or API-key credential"},{"name":"connectTimeoutSeconds","valueType":"INTEGER","required":true,"credentialReference":false,"description":"Connection and query timeout"}],
+      "implementation":"DataSourceService + ConnectorHttpClient","evidenceRefs":["output/acceptance/fuseki-product-journey-v1.json"],"limitations":["Self-tested against isolated Apache Jena Fuseki 6.1.0; not vendor certification.","Only SELECT and CONSTRUCT are exposed; ASK is an internal health probe, while Update and SERVICE federation are rejected.","Graph discovery is runtime-only and is not yet persisted as a drift snapshot."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"OBJECT_STORAGE_S3","displayName":"S3 / OSS object storage","family":"FILE","executionLevel":"CONTRACT_ONLY","maturity":"BETA","certificationLevel":"FIXTURE_CONTRACT_VERIFIED",
+      "resourceTypes":["FILE","DOCUMENT"],"endpointSchemes":["s3","oss","https"],"credentialPolicy":{"referenceOnly":true,"required":true,"supportedAuthTypes":["API_KEY"]},"capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],"implementation":"Deterministic AWS Signature Version 4 contract validator; no product runtime","evidenceRefs":["output/acceptance/connector-contracts-v1.json#OBJECT_STORAGE_S3"],"limitations":["Only canonical request and HMAC signing semantics are fixture-verified; no object-storage SDK, network connection, discovery, import or product runtime journey."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"APACHE_KAFKA","displayName":"Apache Kafka","family":"STREAM","executionLevel":"CONTRACT_ONLY","maturity":"BETA","certificationLevel":"FIXTURE_CONTRACT_VERIFIED",
+      "resourceTypes":["BUSINESS_SYSTEM"],"endpointSchemes":["kafka"],"credentialPolicy":{"referenceOnly":true,"required":true,"supportedAuthTypes":["BASIC"]},"capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],"implementation":"Deterministic Kafka record/offset ingestion contract validator; no product runtime","evidenceRefs":["output/acceptance/connector-contracts-v1.json#APACHE_KAFKA"],"limitations":["Topic/partition/offset identity, checkpoints, tombstones and additive schema fixtures are verified; no broker, consumer, streaming ingestion or product runtime is implemented."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"MICROSOFT_SQL_SERVER","displayName":"Microsoft SQL Server","family":"DATABASE","executionLevel":"PLANNED","maturity":"PLANNED","certificationLevel":"NOT_EXECUTED",
+      "resourceTypes":["DATABASE"],"endpointSchemes":["jdbc:sqlserver"],"credentialPolicy":{"referenceOnly":true,"required":true,"supportedAuthTypes":["NONE"]},"capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],"implementation":"Not implemented","evidenceRefs":[],"limitations":["Driver and runtime journey are absent."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"ORACLE_DATABASE","displayName":"Oracle Database","family":"DATABASE","executionLevel":"PLANNED","maturity":"PLANNED","certificationLevel":"NOT_EXECUTED",
+      "resourceTypes":["DATABASE"],"endpointSchemes":["jdbc:oracle"],"credentialPolicy":{"referenceOnly":true,"required":true,"supportedAuthTypes":["NONE"]},"capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],"implementation":"Not implemented","evidenceRefs":[],"limitations":["Driver, licensing review and runtime journey are absent."]
+    },
+    {
+      "manifestVersion":"1.1","connectorKind":"ELASTICSEARCH","displayName":"Elasticsearch","family":"SEARCH","executionLevel":"CONTRACT_ONLY","maturity":"BETA","certificationLevel":"FIXTURE_CONTRACT_VERIFIED",
+      "resourceTypes":["KNOWLEDGE_BASE","BUSINESS_SYSTEM"],"endpointSchemes":["http","https"],"credentialPolicy":{"referenceOnly":true,"required":false,"supportedAuthTypes":["NONE","BASIC","BEARER","API_KEY"]},"capabilities":{"test":false,"discover":false,"health":false,"drift":false,"paginationStrategies":[],"rateLimit":{"supported":false,"configurable":false,"responseHeaderAware":false}},"configurationFields":[],"implementation":"Deterministic Elasticsearch mapping/search response contract validator; no product runtime","evidenceRefs":["output/acceptance/connector-contracts-v1.json#ELASTICSEARCH"],"limitations":["Mapping fields, hit identity and search_after pagination are fixture-verified; no cluster connection, index discovery, query execution or product runtime is implemented."]
+    }
+  ]
+}
