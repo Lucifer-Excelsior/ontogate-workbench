@@ -1,0 +1,284 @@
+name: OntoGate CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193
+        env:
+          POSTGRES_DB: ontogate_test
+          POSTGRES_USER: ontogate
+          POSTGRES_PASSWORD: ontogate-ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U ontogate -d ontogate_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run OntoGate API unit and H2 integration tests
+        working-directory: services/ontogate-api
+        run: mvn --batch-mode --no-transfer-progress test
+      - name: Run OntoGate PostgreSQL 17 concurrency, formal semantics, and security hardening tests
+        working-directory: services/ontogate-api
+        env:
+          ONTOLOGY_POSTGRES_TEST_URL: jdbc:postgresql://127.0.0.1:5432/ontogate_test
+          ONTOLOGY_POSTGRES_TEST_USER: ontogate
+          ONTOLOGY_POSTGRES_TEST_PASSWORD: ontogate-ci-password
+          SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/ontogate_test
+          SPRING_DATASOURCE_USERNAME: ontogate
+          SPRING_DATASOURCE_PASSWORD: ontogate-ci-password
+          SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+          SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+          SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "1"
+        run: mvn --batch-mode --no-transfer-progress test -Dspring.test.context.cache.maxSize=4 -Dtest="*IntegrationTest,*PostgresTest,FormalSemanticsAndSecuritySuiteTest,PlatformVerticalSliceTest,BitemporalGovernanceAndCollaborationAlignmentTest,MaskingLifecycleAndContractHardeningTest,OwlDatatypeAndTemporalClosureRegressionTest,ShaclPortabilityAndThreeWayMergeRegressionTest,FormalKrPortabilityAndMergeRegressionTest,BlankNodeIsolationPortabilityAndAiGateRegressionTest"
+
+  contracts-and-mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Validate ontology examples and contracts
+        run: |
+          npm run validate:examples
+          npm run test:contracts
+      - name: Run MCP server tests
+        working-directory: services/mcp-server
+        run: |
+          npm ci
+          npm test
+
+  studio-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Typecheck, lint, build, and test Studio Web
+        working-directory: studio-web
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run test:budgets
+
+  python-portability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install independent Python RDF/SHACL toolchain
+        run: pip install --quiet -r scripts/portability-requirements.txt
+      - name: Verify OpenAPI 3.1 Draft 2020-12 Schemas, Ontology Packages, and Bi-Temporal Vocabulary
+        run: |
+          python scripts/verify-openapi-draft2020-12.py
+          python - <<'PY'
+          import rdflib
+          from rdflib.compare import isomorphic
+          for stem, min_t in (("ontogate-bitemporal", 15), ("ontogate-provenance", 10)):
+              g_ttl = rdflib.Graph().parse(f"vocab/{stem}.ttl", format="turtle")
+              g_rdf = rdflib.Graph().parse(f"vocab/{stem}.rdf", format="xml")
+              g_jld = rdflib.Graph().parse(f"vocab/{stem}.jsonld", format="json-ld")
+              assert len(g_ttl) >= min_t and isomorphic(g_ttl, g_rdf) and isomorphic(g_ttl, g_jld)
+          PY
+          python scripts/verify-portability.py examples/industry-chain/ontology-package contracts/ontology-package.schema.json
+          python scripts/verify-portability.py examples/standard-compliance/ontology-package contracts/ontology-package.schema.json
+          python scripts/verify-standards-interop.py examples/interop /tmp/interop-evidence.json
+
+  live-governance-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193
+        env:
+          POSTGRES_DB: ontogate
+          POSTGRES_USER: ontogate
+          POSTGRES_PASSWORD: ontogate-local-dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U ontogate -d ontogate"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install Python portability toolchain & Node workspaces
+        run: |
+          pip install --quiet -r scripts/portability-requirements.txt
+          npm --prefix services/mcp-server ci
+          npm --prefix studio-web ci
+          npm --prefix studio-web run build
+      - name: Package OntoGate API JAR
+        working-directory: services/ontogate-api
+        run: mvn --batch-mode --no-transfer-progress -DskipTests package
+      - name: Launch live PostgreSQL-backed OntoGate API + Studio Web and run full evaluation & Chrome E2E
+        env:
+          ONTOLOGY_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/ontogate
+          ONTOLOGY_DATABASE_USER: ontogate
+          ONTOLOGY_DATABASE_PASSWORD: ontogate-local-dev
+          ONTOLOGY_DATASET_DIR: /tmp/ontogate-ci-rdf
+          ONTOLOGY_RELEASE_DIR: /tmp/ontogate-ci-releases
+          ONTOLOGY_DEFAULT_GOVERNANCE_TIER: PRACTICE
+          ONTOLOGY_IDENTITY_MODE: LOCAL
+          ONTOLOGY_ALLOWED_ORIGINS: http://localhost:3100,http://127.0.0.1:3100
+          ONTOLOGY_CONNECTOR_SECRET_LOCAL_DEMO: ontogate-local-dev
+          ONTOLOGY_CONNECTORS_ALLOW_PRIVATE_NETWORK: "true"
+          PLATFORM_API_BASE_URL: http://127.0.0.1:8080/api/v1
+          ONTOGATE_API_BASE: http://127.0.0.1:8080/api/v1
+          ONTOGATE_EVAL_DB_URL: jdbc:postgresql://127.0.0.1:5432/ontogate
+          ONTOGATE_PYTHON_BIN: python
+          ONTOGATE_REQUIRE_PYTHON_ROUNDTRIP: "1"
+          STUDIO_ALLOW_LOCAL_DEV_IDENTITY: "true"
+          WRANGLER_LOG_PATH: /tmp/wrangler.log
+        run: |
+          rm -rf /tmp/ontogate-ci-app
+          mkdir -p /tmp/ontogate-ci-rdf /tmp/ontogate-ci-releases /tmp/ontogate-ci-app
+          JAR_PATH="$(pwd)/services/ontogate-api/target/ontogate-api-1.0.0.jar"
+          (cd /tmp/ontogate-ci-app && jar -xf "$JAR_PATH")
+          java -Xmx1536m -cp '/tmp/ontogate-ci-app/BOOT-INF/classes:/tmp/ontogate-ci-app/BOOT-INF/lib/*' io.ontogate.ontology.PlatformApiApplication > /tmp/api.log 2>&1 &
+          API_PID=$!
+          (cd studio-web && exec node --import ./scripts/register-node-loader.mjs scripts/start-prod-server.mjs --port 3100 --hostname 127.0.0.1) > /tmp/web.log 2>&1 &
+          WEB_PID=$!
+          trap 'kill $API_PID $WEB_PID 2>/dev/null || true' EXIT
+          READY=0
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:8080/api/v1/health/ready >/dev/null && curl -sf http://127.0.0.1:3100/ >/dev/null; then
+              READY=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$READY" -ne 1 ]; then
+            echo "=== API LOG ===" && tail -n 80 /tmp/api.log || true
+            echo "=== WEB LOG ===" && tail -n 80 /tmp/web.log || true
+            exit 1
+          fi
+          node scripts/check-local-stack.mjs
+          node scripts/initialize-local-sample.mjs
+          node scripts/reproduce-paper-examples.mjs
+          node scripts/evaluate-governance-gate.mjs
+          MCP_HTTP_SOL="$(node -e '
+            const api = "http://127.0.0.1:8080/api/v1";
+            const owner = { "Content-Type": "application/json", "X-Actor-Id": "urn:user:ci-mcp-http-owner", "X-Actor-Name": "CI MCP Owner" };
+            const post = async (p, b) => {
+              const r = await fetch(api + p, { method: "POST", headers: owner, body: b === undefined ? undefined : JSON.stringify(b) });
+              if (!r.ok) throw new Error(`${p} failed ${r.status}: ${await r.text()}`);
+              return r.status === 204 ? null : r.json();
+            };
+            const created = await post("/solutions", {
+              name: "CI MCP Streamable HTTP Acceptance",
+              summary: "Ephemeral solution for live MCP Streamable HTTP acceptance.",
+              businessGoal: "Verify live Streamable HTTP MCP transport.",
+              category: "Research",
+              targetUsers: "CI",
+              baseIri: "https://example.org/ontogate/ci-mcp-http#",
+              defaultLanguage: "en",
+              governanceTier: "PRACTICE",
+              capabilityQuestions: [{ question: "Which projects exist?", acceptanceCriteria: "Masked read-only query succeeds over MCP Streamable HTTP." }]
+            });
+            const solId = created.solution.id;
+            const pid = created.solution.ontologyProjectId;
+            await post(`/projects/${encodeURIComponent(pid)}/members`, {
+              actorId: "urn:user:ci-mcp-http-viewer", displayName: "CI MCP Viewer", roles: ["VIEWER"]
+            });
+            const res = await post(`/solutions/${encodeURIComponent(solId)}/resources`, {
+              name: "CI PG Resource",
+              resourceType: "DATABASE",
+              connectionMode: "READ_ONLY",
+              endpoint: process.env.ONTOGATE_EVAL_DB_URL || "jdbc:postgresql://127.0.0.1:5432/ontogate",
+              description: "Read-only PG resource for Streamable HTTP MCP acceptance",
+              mockPayload: ""
+            });
+            await post(`/solutions/${encodeURIComponent(solId)}/resources/${encodeURIComponent(res.id)}/connector-configurations`, {
+              connectorKind: "POSTGRESQL",
+              username: "ontogate",
+              credentialAlias: "LOCAL_DEMO",
+              catalogName: "",
+              schemaName: "public",
+              queryTimeoutSeconds: 5,
+              rowLimit: 10
+            });
+            const tmpl = await post(`/solutions/${encodeURIComponent(solId)}/resources/${encodeURIComponent(res.id)}/query-templates`, {
+              name: "CI HTTP Projects Lookup",
+              description: "Read-only lookup for MCP Streamable HTTP acceptance",
+              statementTemplate: "SELECT id, name FROM projects WHERE base_iri LIKE :baseIri ORDER BY created_at DESC",
+              parameters: [{ name: "baseIri", type: "STRING", required: true, defaultValue: "%" }],
+              maskingRules: [{ column: "id", strategy: "HASH", unmaskedRoles: ["OWNER"] }],
+              allowedRoles: ["OWNER", "VIEWER"],
+              hourlyQuotaPerActor: 10
+            });
+            const revId = encodeURIComponent(tmpl.revisionId);
+            await post(`/query-template-revisions/${revId}/review-submissions`);
+            await post(`/query-template-revisions/${revId}/review-decisions`, { decision: "APPROVE", reason: "CI HTTP acceptance" });
+            await post(`/query-template-revisions/${revId}/publications`);
+            process.stdout.write(solId);
+          ')"
+          MCP_BEARER="ci-mcp-http-bearer-token-0123456789abcdef"
+          MCP_SOLUTION_ID="$MCP_HTTP_SOL" MCP_ACTOR_ID="urn:user:ci-mcp-http-viewer" MCP_BEARER_TOKEN="$MCP_BEARER" MCP_HTTP_HOST="127.0.0.1" MCP_HTTP_PORT="18090" node services/mcp-server/src/http.mjs > /tmp/mcp-http.log 2>&1 &
+          MCP_PID=$!
+          trap 'kill $API_PID $WEB_PID $MCP_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:18090/health >/dev/null; then break; fi
+            sleep 0.5
+          done
+          MCP_HTTP_URL="http://127.0.0.1:18090/mcp" MCP_BEARER_TOKEN="$MCP_BEARER" node services/mcp-server/scripts/http-acceptance.mjs
+          PLATFORM_API_URL="http://127.0.0.1:8080/api/v1/" MCP_SOLUTION_ID="$MCP_HTTP_SOL" MCP_ACTOR_ID="urn:user:ci-mcp-http-viewer" node services/mcp-server/scripts/real-platform-acceptance.mjs
+          kill $MCP_PID 2>/dev/null || true
+          ONTOGATE_BENCHMARK_SMOKE=1 ONTOGATE_BENCHMARK_SCALES=50,200 ONTOGATE_JVM_BASELINE_CP="/tmp/ontogate-ci-app/BOOT-INF/classes:/tmp/ontogate-ci-app/BOOT-INF/lib/*" ONTOGATE_BENCHMARK_OUT=/tmp/benchmark-ci-smoke.json node scripts/benchmark-paper.mjs
+          node scripts/test-ui-contracts.mjs
+          node studio-web/scripts/e2e-golden-path.mjs
+
+  docker-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Verify both Dockerfiles build cleanly and pass live Compose stack smoke check
+        run: |
+          docker compose build
+          trap 'docker compose down -v' EXIT
+          docker compose up -d --wait
+          node scripts/check-local-stack.mjs

@@ -1,0 +1,44 @@
+{
+  "name": "ontogate-workbench",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "author": "Zheng Yin <yinzheng@caict.ac.cn> (China Academy of Information and Communications Technology)",
+  "homepage": "https://github.com/Lucifer-Excelsior/ontogate-workbench#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lucifer-Excelsior/ontogate-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lucifer-Excelsior/ontogate-workbench/issues",
+    "email": "yinzheng@caict.ac.cn"
+  },
+  "description": "OntoGate: An Open-Source Workbench for Governed Ontology Engineering, Bi-Temporal Fact Tracking, and Read-Only MCP Runtime",
+  "scripts": {
+    "bootstrap": "npm --prefix services/mcp-server ci && npm --prefix studio-web ci",
+    "up": "docker compose up -d --build",
+    "down": "docker compose down",
+    "dev:api": "docker compose up -d postgres ontogate-api",
+    "dev:web": "npm --prefix studio-web run dev",
+    "dev:mcp": "npm --prefix services/mcp-server start",
+    "dev:mcp:http": "npm --prefix services/mcp-server run start:http",
+    "check:local": "node scripts/check-local-stack.mjs",
+    "init:sample": "node scripts/initialize-local-sample.mjs",
+    "validate:examples": "node scripts/validate-ontology-package.mjs examples/industry-chain/ontology-package && node scripts/validate-semantic-changeset.mjs examples/industry-chain/change-set.json && node scripts/validate-ontology-package.mjs examples/standard-compliance/ontology-package && node scripts/validate-semantic-changeset.mjs examples/standard-compliance/change-set.json",
+    "reproduce:examples": "node scripts/reproduce-paper-examples.mjs",
+    "benchmark:paper": "node scripts/benchmark-paper.mjs",
+    "evaluate:gate": "node scripts/evaluate-governance-gate.mjs",
+    "test:ui-contracts": "node scripts/test-ui-contracts.mjs",
+    "test:contracts": "node --test tests/ontology-package.test.mjs tests/semantic-changeset.test.mjs tests/source-fingerprint.test.mjs tests/standards-interoperability.test.mjs",
+    "test:api": "mkdir -p .ci-cache/m2 && docker run --rm --user \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"$PWD/.ci-cache/m2:/tmp/.m2\" -v \"$PWD:/workspace\" -w /workspace/services/ontogate-api maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 mvn --batch-mode --no-transfer-progress -Dmaven.repo.local=/tmp/.m2 test",
+    "test:api:postgres": "mkdir -p .ci-cache/m2 && docker run --rm --network ontogate_default -e PGPASSWORD=ontogate-local-dev postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193 sh -lc \"psql -h postgres -U ontogate -d postgres -tc \\\"SELECT 1 FROM pg_database WHERE datname='ontogate_test'\\\" | grep -q 1 || createdb -h postgres -U ontogate ontogate_test\" && docker run --rm --network ontogate_default --user \"$(id -u):$(id -g)\" -e HOME=/tmp -e ONTOLOGY_POSTGRES_TEST_URL=jdbc:postgresql://postgres:5432/ontogate_test -e ONTOLOGY_POSTGRES_TEST_USER=ontogate -e ONTOLOGY_POSTGRES_TEST_PASSWORD=ontogate-local-dev -e SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/ontogate_test -e SPRING_DATASOURCE_USERNAME=ontogate -e SPRING_DATASOURCE_PASSWORD=ontogate-local-dev -e SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver -e SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=3 -e SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=1 -v \"$PWD/.ci-cache/m2:/tmp/.m2\" -v \"$PWD:/workspace\" -w /workspace/services/ontogate-api maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 mvn --batch-mode --no-transfer-progress -Dmaven.repo.local=/tmp/.m2 test -Dspring.test.context.cache.maxSize=4 -Dtest=\"*IntegrationTest,*PostgresTest,FormalSemanticsAndSecuritySuiteTest,PlatformVerticalSliceTest,BitemporalGovernanceAndCollaborationAlignmentTest,MaskingLifecycleAndContractHardeningTest,OwlDatatypeAndTemporalClosureRegressionTest,ShaclPortabilityAndThreeWayMergeRegressionTest,FormalKrPortabilityAndMergeRegressionTest,BlankNodeIsolationPortabilityAndAiGateRegressionTest\"",
+    "test:web": "npm --prefix studio-web test",
+    "test:e2e": "node studio-web/scripts/e2e-golden-path.mjs",
+    "test:mcp": "npm --prefix services/mcp-server test",
+    "build:web": "npm --prefix studio-web run build"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
