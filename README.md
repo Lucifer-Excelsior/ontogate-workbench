@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![OntoGate CI](https://github.com/Lucifer-Excelsior/ontogate-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Lucifer-Excelsior/ontogate-workbench/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25711315.svg)](https://doi.org/10.5281/zenodo.25711315)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25719749.svg)](https://doi.org/10.5281/zenodo.25719749)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](./services/ontogate-api/pom.xml)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](./package.json)
 [![W3C Standards](https://img.shields.io/badge/W3C-RDF%201.1%20%7C%20OWL%202%20EL%20%7C%20SHACL%20%7C%20SPARQL%201.1%20%7C%20PROV--O%20%7C%20OWL--Time-0ea5e9.svg)](#architecture)
@@ -33,7 +33,7 @@
 | Nr. | Code Metadata Description | OntoGate Specification |
 | :---: | :--- | :--- |
 | **C1** | Current code version | `v1.0.1` |
-| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315) *(Zenodo concept DOI resolving to latest archived release [`v1.0.1`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.1))* |
+| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25719749`](https://doi.org/10.5281/zenodo.25719749) *(Zenodo archival snapshot of tag [`v1.0.1`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.1); concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315))* |
 | **C3** | Permanent link to Reproducible Capsule | `None` *(reproducible locally via zero-API-key Docker Compose; FAIR `w3id.org` PURL namespace pending [`perma-id/w3id.org#7687`](https://github.com/perma-id/w3id.org/pull/7687))* |
 | **C4** | Legal Code License | Apache License 2.0 (`Apache-2.0`) |
 | **C5** | Code versioning system used | `git` |
@@ -325,7 +325,7 @@ OntoGate's REST API is specified in [`contracts/platform-api.openapi.yaml`](./co
 
 ## Citation
 
-If you use OntoGate in academic research, please cite it via [CITATION.cff](./CITATION.cff) or Zenodo concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315) (resolving to the latest archived release).
+If you use OntoGate in academic research, please cite it via [CITATION.cff](./CITATION.cff) or Zenodo DOI [`10.5281/zenodo.25719749`](https://doi.org/10.5281/zenodo.25719749) (concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315)).
 
 ## Contributing & Security
 
