@@ -111,6 +111,7 @@ jobs:
           python scripts/verify-portability.py examples/industry-chain/ontology-package contracts/ontology-package.schema.json
           python scripts/verify-portability.py examples/standard-compliance/ontology-package contracts/ontology-package.schema.json
           python scripts/verify-standards-interop.py examples/interop /tmp/interop-evidence.json
+          python scripts/verify-w3c-shacl-parity.py /tmp/w3c-shacl-parity.json
 
   live-governance-e2e:
     runs-on: ubuntu-latest
@@ -173,7 +174,7 @@ jobs:
         run: |
           rm -rf /tmp/ontogate-ci-app
           mkdir -p /tmp/ontogate-ci-rdf /tmp/ontogate-ci-releases /tmp/ontogate-ci-app
-          JAR_PATH="$(pwd)/services/ontogate-api/target/ontogate-api-1.0.1.jar"
+          JAR_PATH="$(pwd)/services/ontogate-api/target/ontogate-api-1.0.2.jar"
           (cd /tmp/ontogate-ci-app && jar -xf "$JAR_PATH")
           java -Xmx1536m -cp '/tmp/ontogate-ci-app/BOOT-INF/classes:/tmp/ontogate-ci-app/BOOT-INF/lib/*' io.ontogate.ontology.PlatformApiApplication > /tmp/api.log 2>&1 &
           API_PID=$!

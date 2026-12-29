@@ -1,7 +1,7 @@
 {
   "title": "OntoGate: An Open-Source Workbench for Governed Ontology Engineering, Bi-Temporal Fact Tracking, and Read-Only MCP Runtime",
-  "version": "1.0.1",
-  "publication_date": "2026-12-28",
+  "version": "1.0.2",
+  "publication_date": "2026-12-29",
   "upload_type": "software",
   "access_right": "open",
   "license": "Apache-2.0",
@@ -27,7 +27,7 @@
   "related_identifiers": [
     {
       "scheme": "url",
-      "identifier": "https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.1",
+      "identifier": "https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.2",
       "relation": "isSupplementTo",
       "resource_type": "software"
     }

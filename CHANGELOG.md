@@ -3,6 +3,14 @@
 All notable changes to **OntoGate** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-29
+
+### Added
+- **Official W3C SHACL Core Test Suite Benchmark & CI Verification**: Offline-bundled all **98** approved `sht:Validate` test cases across all 7 categories of the official W3C SHACL Core Test Suite (`w3c/data-shapes`, pinned commit `1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439`, W3C Software and Document License) under `examples/benchmarks/w3c-shacl-core/`, accompanied by `W3cShaclCoreEvaluatorCli`, JUnit regression test `W3cShaclCoreConformanceTest`, `npm run evaluate:shacl-w3c` (persisting raw evidence to `results/w3c-shacl-core-latest.json`), and independent Python cross-engine verifier `scripts/verify-w3c-shacl-parity.py` wired into GitHub Actions CI. Empirically verifies **98/98 (100.0%)** `sh:conforms` + violation-count conformance and **96/98 (98.0%)** exact RDF report isomorphism in entailment-free SHACL Core mode (with the only 2 report-shape divergences arising from upstream Apache Jena 6.1 report-serialization conventions), and **97/98 (99.0%)** `sh:conforms` / **94/98** count parity in Full Layer-4 OWL-RL pre-closure mode — matching Python `pySHACL 0.30.1 (inference="owlrl")` down to exact violation counts (`4`, `3`, `7`, `12`) on all 4 `sh:closed true` × OWL-RL `eq-ref` (`owl:sameAs`) interactions while outperforming `pySHACL` on `property/uniqueLang-002`.
+
+### Changed
+- **FAIR `w3id.org` Redirect Alignment**: Updated `docs/w3id/.htaccess` and `docs/w3id/README.md` (and upstream PR `perma-id/w3id.org#7687`) to target release tag `v1.0.2` so `/packages/*` and `/contracts/*` resolve directly to the updated `timeline.ttl` and OpenAPI 3.1 artifacts.
+
 ## [1.0.1] - 2026-12-28
 
 ### Changed

@@ -1,0 +1,2683 @@
+{
+  "evaluatedAt" : "2026-12-29T03:57:20.513482630Z",
+  "upstreamRepository" : "https://github.com/w3c/data-shapes",
+  "upstreamCommit" : "1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439",
+  "suitePath" : "examples/benchmarks/w3c-shacl-core/manifest.ttl",
+  "runtime" : "Java 21.0.9 / Apache Jena 6.1.0 ShaclValidator + OntoGate ValidationService Layer-4",
+  "totalApprovedTests" : 98,
+  "pureShaclCoreDurationMs" : 254.54,
+  "fullLayer4DurationMs" : 158.83,
+  "pureExactIsomorphicPass" : 96,
+  "pureConformsAndCountPass" : 98,
+  "pureConformsPass" : 98,
+  "fullLayer4ExactIsomorphicPass" : 92,
+  "fullLayer4ConformsAndCountPass" : 94,
+  "fullLayer4ConformsPass" : 97,
+  "byCategory" : {
+    "complex" : {
+      "total" : 2,
+      "pureExactIsomorphicPass" : 2,
+      "pureConformsAndCountPass" : 2,
+      "pureConformsPass" : 2,
+      "fullLayer4ExactIsomorphicPass" : 0,
+      "fullLayer4ConformsAndCountPass" : 0,
+      "fullLayer4ConformsPass" : 1
+    },
+    "misc" : {
+      "total" : 5,
+      "pureExactIsomorphicPass" : 5,
+      "pureConformsAndCountPass" : 5,
+      "pureConformsPass" : 5,
+      "fullLayer4ExactIsomorphicPass" : 5,
+      "fullLayer4ConformsAndCountPass" : 5,
+      "fullLayer4ConformsPass" : 5
+    },
+    "node" : {
+      "total" : 32,
+      "pureExactIsomorphicPass" : 32,
+      "pureConformsAndCountPass" : 32,
+      "pureConformsPass" : 32,
+      "fullLayer4ExactIsomorphicPass" : 30,
+      "fullLayer4ConformsAndCountPass" : 30,
+      "fullLayer4ConformsPass" : 32
+    },
+    "path" : {
+      "total" : 13,
+      "pureExactIsomorphicPass" : 12,
+      "pureConformsAndCountPass" : 13,
+      "pureConformsPass" : 13,
+      "fullLayer4ExactIsomorphicPass" : 12,
+      "fullLayer4ConformsAndCountPass" : 13,
+      "fullLayer4ConformsPass" : 13
+    },
+    "property" : {
+      "total" : 38,
+      "pureExactIsomorphicPass" : 37,
+      "pureConformsAndCountPass" : 38,
+      "pureConformsPass" : 38,
+      "fullLayer4ExactIsomorphicPass" : 37,
+      "fullLayer4ConformsAndCountPass" : 38,
+      "fullLayer4ConformsPass" : 38
+    },
+    "targets" : {
+      "total" : 7,
+      "pureExactIsomorphicPass" : 7,
+      "pureConformsAndCountPass" : 7,
+      "pureConformsPass" : 7,
+      "fullLayer4ExactIsomorphicPass" : 7,
+      "fullLayer4ConformsAndCountPass" : 7,
+      "fullLayer4ConformsPass" : 7
+    },
+    "validation-reports" : {
+      "total" : 1,
+      "pureExactIsomorphicPass" : 1,
+      "pureConformsAndCountPass" : 1,
+      "pureConformsPass" : 1,
+      "fullLayer4ExactIsomorphicPass" : 1,
+      "fullLayer4ConformsAndCountPass" : 1,
+      "fullLayer4ConformsPass" : 1
+    }
+  },
+  "discrepancies" : [ {
+    "id" : "complex/personexample",
+    "category" : "complex",
+    "relativePath" : "complex/personexample.ttl",
+    "label" : "Test of personexample",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 7,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=4 actualResults=7, expectedTriples=33 actualTriples=57, syntaxIssues=0"
+    }
+  }, {
+    "id" : "complex/shacl-shacl",
+    "category" : "complex",
+    "relativePath" : "complex/shacl-shacl.ttl",
+    "label" : "frozen eat your own ( eat your own frozen dogfood )",
+    "expectedConforms" : true,
+    "expectedResultCount" : 0,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : false,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 12,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=true actualConforms=false, expectedResults=0 actualResults=12, expectedTriples=2 actualTriples=92, syntaxIssues=0"
+    }
+  }, {
+    "id" : "node/closed-001",
+    "category" : "node",
+    "relativePath" : "node/closed-001.ttl",
+    "label" : "Test of sh:closed at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=2 actualResults=4, expectedTriples=18 actualTriples=34, syntaxIssues=0"
+    }
+  }, {
+    "id" : "node/closed-002",
+    "category" : "node",
+    "relativePath" : "node/closed-002.ttl",
+    "label" : "Test of sh:closed at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=1 actualResults=3, expectedTriples=10 actualTriples=26, syntaxIssues=0"
+    }
+  }, {
+    "id" : "path/path-sequence-002",
+    "category" : "path",
+    "relativePath" : "path/path-sequence-002.ttl",
+    "label" : "Test of path sequence 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=2 actualResults=2, expectedTriples=28 actualTriples=32, syntaxIssues=0"
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=2 actualResults=2, expectedTriples=28 actualTriples=32, syntaxIssues=0"
+    }
+  }, {
+    "id" : "property/uniqueLang-001",
+    "category" : "property",
+    "relativePath" : "property/uniqueLang-001.ttl",
+    "label" : "Test of sh:uniqueLang at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=3 actualResults=3, expectedTriples=23 actualTriples=26, syntaxIssues=0"
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=3 actualResults=3, expectedTriples=23 actualTriples=26, syntaxIssues=0"
+    }
+  } ],
+  "allTests" : [ {
+    "id" : "complex/personexample",
+    "category" : "complex",
+    "relativePath" : "complex/personexample.ttl",
+    "label" : "Test of personexample",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 7,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=4 actualResults=7, expectedTriples=33 actualTriples=57, syntaxIssues=0"
+    }
+  }, {
+    "id" : "complex/shacl-shacl",
+    "category" : "complex",
+    "relativePath" : "complex/shacl-shacl.ttl",
+    "label" : "frozen eat your own ( eat your own frozen dogfood )",
+    "expectedConforms" : true,
+    "expectedResultCount" : 0,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : false,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 12,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=true actualConforms=false, expectedResults=0 actualResults=12, expectedTriples=2 actualTriples=92, syntaxIssues=0"
+    }
+  }, {
+    "id" : "misc/deactivated-001",
+    "category" : "misc",
+    "relativePath" : "misc/deactivated-001.ttl",
+    "label" : "Test of sh:deactivated 001",
+    "expectedConforms" : true,
+    "expectedResultCount" : 0,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "misc/deactivated-002",
+    "category" : "misc",
+    "relativePath" : "misc/deactivated-002.ttl",
+    "label" : "Test of sh:deactivated 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "misc/message-001",
+    "category" : "misc",
+    "relativePath" : "misc/message-001.ttl",
+    "label" : "Test of custom sh:message 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "misc/severity-001",
+    "category" : "misc",
+    "relativePath" : "misc/severity-001.ttl",
+    "label" : "Test of sh:severity 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "misc/severity-002",
+    "category" : "misc",
+    "relativePath" : "misc/severity-002.ttl",
+    "label" : "Test of sh:severity 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/and-001",
+    "category" : "node",
+    "relativePath" : "node/and-001.ttl",
+    "label" : "Test of sh:and at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/and-002",
+    "category" : "node",
+    "relativePath" : "node/and-002.ttl",
+    "label" : "Test of sh:and at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/class-001",
+    "category" : "node",
+    "relativePath" : "node/class-001.ttl",
+    "label" : "Test of sh:class at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/class-002",
+    "category" : "node",
+    "relativePath" : "node/class-002.ttl",
+    "label" : "Test of sh:class at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/class-003",
+    "category" : "node",
+    "relativePath" : "node/class-003.ttl",
+    "label" : "Test of sh:class at node shape 003 multiple classes, overlapping target sets",
+    "expectedConforms" : false,
+    "expectedResultCount" : 5,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 5,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 5,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/closed-001",
+    "category" : "node",
+    "relativePath" : "node/closed-001.ttl",
+    "label" : "Test of sh:closed at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=2 actualResults=4, expectedTriples=18 actualTriples=34, syntaxIssues=0"
+    }
+  }, {
+    "id" : "node/closed-002",
+    "category" : "node",
+    "relativePath" : "node/closed-002.ttl",
+    "label" : "Test of sh:closed at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : false,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=1 actualResults=3, expectedTriples=10 actualTriples=26, syntaxIssues=0"
+    }
+  }, {
+    "id" : "node/datatype-001",
+    "category" : "node",
+    "relativePath" : "node/datatype-001.ttl",
+    "label" : "Test of sh:datatype at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/datatype-002",
+    "category" : "node",
+    "relativePath" : "node/datatype-002.ttl",
+    "label" : "Test of sh:datatype at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/disjoint-001",
+    "category" : "node",
+    "relativePath" : "node/disjoint-001.ttl",
+    "label" : "Test of sh:disjoint at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/equals-001",
+    "category" : "node",
+    "relativePath" : "node/equals-001.ttl",
+    "label" : "Test of sh:equals at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/hasValue-001",
+    "category" : "node",
+    "relativePath" : "node/hasValue-001.ttl",
+    "label" : "Test of sh:hasValue at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/in-001",
+    "category" : "node",
+    "relativePath" : "node/in-001.ttl",
+    "label" : "Test of sh:in at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/languageIn-001",
+    "category" : "node",
+    "relativePath" : "node/languageIn-001.ttl",
+    "label" : "Test of sh:languageIn at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/maxExclusive-001",
+    "category" : "node",
+    "relativePath" : "node/maxExclusive-001.ttl",
+    "label" : "Test of sh:maxExclusive at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 6,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 6,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 6,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/maxInclusive-001",
+    "category" : "node",
+    "relativePath" : "node/maxInclusive-001.ttl",
+    "label" : "Test of sh:maxInclusive at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/maxLength-001",
+    "category" : "node",
+    "relativePath" : "node/maxLength-001.ttl",
+    "label" : "Test of sh:maxLength at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 5,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 5,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 5,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/minExclusive-001",
+    "category" : "node",
+    "relativePath" : "node/minExclusive-001.ttl",
+    "label" : "Test of sh:minExclusive at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 6,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 6,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 6,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/minInclusive-001",
+    "category" : "node",
+    "relativePath" : "node/minInclusive-001.ttl",
+    "label" : "Test of sh:minInclusive at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/minInclusive-002",
+    "category" : "node",
+    "relativePath" : "node/minInclusive-002.ttl",
+    "label" : "Test of sh:minInclusive at node shape 002 - dateTime with timezone",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/minInclusive-003",
+    "category" : "node",
+    "relativePath" : "node/minInclusive-003.ttl",
+    "label" : "Test of sh:minInclusive at node shape 003 - dateTime without timezone",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/minLength-001",
+    "category" : "node",
+    "relativePath" : "node/minLength-001.ttl",
+    "label" : "Test of sh:minLength at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/node-001",
+    "category" : "node",
+    "relativePath" : "node/node-001.ttl",
+    "label" : "Test of sh:node at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/nodeKind-001",
+    "category" : "node",
+    "relativePath" : "node/nodeKind-001.ttl",
+    "label" : "Test of sh:nodeKind at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/not-001",
+    "category" : "node",
+    "relativePath" : "node/not-001.ttl",
+    "label" : "Test of sh:not at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/not-002",
+    "category" : "node",
+    "relativePath" : "node/not-002.ttl",
+    "label" : "Test of sh:not at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/or-001",
+    "category" : "node",
+    "relativePath" : "node/or-001.ttl",
+    "label" : "Test of sh:or at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/pattern-001",
+    "category" : "node",
+    "relativePath" : "node/pattern-001.ttl",
+    "label" : "Test of sh:pattern at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/pattern-002",
+    "category" : "node",
+    "relativePath" : "node/pattern-002.ttl",
+    "label" : "Test of sh:pattern at node shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/qualified-001",
+    "category" : "node",
+    "relativePath" : "node/qualified-001.ttl",
+    "label" : "Test of qualified parameters allowed in node shapes",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/xone-001",
+    "category" : "node",
+    "relativePath" : "node/xone-001.ttl",
+    "label" : "Test of sh:xone at node shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "node/xone-duplicate",
+    "category" : "node",
+    "relativePath" : "node/xone-duplicate.ttl",
+    "label" : "Test of validation report for shape xone-duplicate by property constraints",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-alternative-001",
+    "category" : "path",
+    "relativePath" : "path/path-alternative-001.ttl",
+    "label" : "Test of path sh:alternativePath 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-complex-001",
+    "category" : "path",
+    "relativePath" : "path/path-complex-001.ttl",
+    "label" : "Test of path complex (rdf:type/rdfs:subClassOf*) 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-complex-002",
+    "category" : "path",
+    "relativePath" : "path/path-complex-002.ttl",
+    "label" : "Test of complex path validation results",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-inverse-001",
+    "category" : "path",
+    "relativePath" : "path/path-inverse-001.ttl",
+    "label" : "Test of path sh:inversePath 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-oneOrMore-001",
+    "category" : "path",
+    "relativePath" : "path/path-oneOrMore-001.ttl",
+    "label" : "Test of path sh:oneOrMorePath 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-sequence-001",
+    "category" : "path",
+    "relativePath" : "path/path-sequence-001.ttl",
+    "label" : "Test of path sequence 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-sequence-002",
+    "category" : "path",
+    "relativePath" : "path/path-sequence-002.ttl",
+    "label" : "Test of path sequence 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=2 actualResults=2, expectedTriples=28 actualTriples=32, syntaxIssues=0"
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=2 actualResults=2, expectedTriples=28 actualTriples=32, syntaxIssues=0"
+    }
+  }, {
+    "id" : "path/path-sequence-duplicate-001",
+    "category" : "path",
+    "relativePath" : "path/path-sequence-duplicate-001.ttl",
+    "label" : "Test of path sequence with duplicate 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-strange-001",
+    "category" : "path",
+    "relativePath" : "path/path-strange-001.ttl",
+    "label" : "Test of strange path 001 two valid paths together",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 2,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 2,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-strange-002",
+    "category" : "path",
+    "relativePath" : "path/path-strange-002.ttl",
+    "label" : "Test of strange path 002 valid and invalid paths together",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 2,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 2,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-unused-001",
+    "category" : "path",
+    "relativePath" : "path/path-unused-001.ttl",
+    "label" : "Test with unused ill-formed path",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 2,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 2,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-zeroOrMore-001",
+    "category" : "path",
+    "relativePath" : "path/path-zeroOrMore-001.ttl",
+    "label" : "Test of path sh:zeroOrMorePath 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "path/path-zeroOrOne-001",
+    "category" : "path",
+    "relativePath" : "path/path-zeroOrOne-001.ttl",
+    "label" : "Test of path sh:zeroOrOnePath 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/and-001",
+    "category" : "property",
+    "relativePath" : "property/and-001.ttl",
+    "label" : "Test of sh:and at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/class-001",
+    "category" : "property",
+    "relativePath" : "property/class-001.ttl",
+    "label" : "Test of sh:class at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/datatype-001",
+    "category" : "property",
+    "relativePath" : "property/datatype-001.ttl",
+    "label" : "Test of sh:datatype at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/datatype-002",
+    "category" : "property",
+    "relativePath" : "property/datatype-002.ttl",
+    "label" : "Test of sh:datatype at property shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/datatype-003",
+    "category" : "property",
+    "relativePath" : "property/datatype-003.ttl",
+    "label" : "Test of sh:datatype at property shape 003",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/datatype-ill-formed",
+    "category" : "property",
+    "relativePath" : "property/datatype-ill-formed.ttl",
+    "label" : "Test of validation report for ill-formed literals",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/disjoint-001",
+    "category" : "property",
+    "relativePath" : "property/disjoint-001.ttl",
+    "label" : "Test of sh:disjoint at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/equals-001",
+    "category" : "property",
+    "relativePath" : "property/equals-001.ttl",
+    "label" : "Test of sh:equals at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 5,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 5,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 5,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/hasValue-001",
+    "category" : "property",
+    "relativePath" : "property/hasValue-001.ttl",
+    "label" : "Test of sh:hasValue at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/in-001",
+    "category" : "property",
+    "relativePath" : "property/in-001.ttl",
+    "label" : "Test of sh:in at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/languageIn-001",
+    "category" : "property",
+    "relativePath" : "property/languageIn-001.ttl",
+    "label" : "Test of sh:languageIn at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/lessThan-001",
+    "category" : "property",
+    "relativePath" : "property/lessThan-001.ttl",
+    "label" : "Test of sh:lessThan at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/lessThan-002",
+    "category" : "property",
+    "relativePath" : "property/lessThan-002.ttl",
+    "label" : "Test of sh:lessThan at property shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 4,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 4,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/lessThanOrEquals-001",
+    "category" : "property",
+    "relativePath" : "property/lessThanOrEquals-001.ttl",
+    "label" : "Test of sh:lessThanOrEquals at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/maxCount-001",
+    "category" : "property",
+    "relativePath" : "property/maxCount-001.ttl",
+    "label" : "Test of sh:maxCount at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/maxCount-002",
+    "category" : "property",
+    "relativePath" : "property/maxCount-002.ttl",
+    "label" : "Test of sh:maxCount at property shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/maxExclusive-001",
+    "category" : "property",
+    "relativePath" : "property/maxExclusive-001.ttl",
+    "label" : "Test of sh:maxExclusive at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/maxInclusive-001",
+    "category" : "property",
+    "relativePath" : "property/maxInclusive-001.ttl",
+    "label" : "Test of sh:maxInclusive at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/maxLength-001",
+    "category" : "property",
+    "relativePath" : "property/maxLength-001.ttl",
+    "label" : "Test of sh:maxLength at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/minCount-001",
+    "category" : "property",
+    "relativePath" : "property/minCount-001.ttl",
+    "label" : "Test of sh:minCount at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/minCount-002",
+    "category" : "property",
+    "relativePath" : "property/minCount-002.ttl",
+    "label" : "Test of sh:minCount at property shape 001",
+    "expectedConforms" : true,
+    "expectedResultCount" : 0,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/minExclusive-001",
+    "category" : "property",
+    "relativePath" : "property/minExclusive-001.ttl",
+    "label" : "Test of sh:minExclusive at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/minExclusive-002",
+    "category" : "property",
+    "relativePath" : "property/minExclusive-002.ttl",
+    "label" : "Test of sh:minExclusive at property shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/minLength-001",
+    "category" : "property",
+    "relativePath" : "property/minLength-001.ttl",
+    "label" : "Test of sh:minLength at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/node-001",
+    "category" : "property",
+    "relativePath" : "property/node-001.ttl",
+    "label" : "Test of sh:node at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/node-002",
+    "category" : "property",
+    "relativePath" : "property/node-002.ttl",
+    "label" : "Test of sh:node at property shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/nodeKind-001",
+    "category" : "property",
+    "relativePath" : "property/nodeKind-001.ttl",
+    "label" : "Test of sh:nodeKind at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 27,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 27,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 27,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/not-001",
+    "category" : "property",
+    "relativePath" : "property/not-001.ttl",
+    "label" : "Test of sh:not at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/or-001",
+    "category" : "property",
+    "relativePath" : "property/or-001.ttl",
+    "label" : "Test of sh:or at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/or-datatypes-001",
+    "category" : "property",
+    "relativePath" : "property/or-datatypes-001.ttl",
+    "label" : "Test of sh:or of sh:datatypes at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/pattern-001",
+    "category" : "property",
+    "relativePath" : "property/pattern-001.ttl",
+    "label" : "Test of sh:pattern at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/pattern-002",
+    "category" : "property",
+    "relativePath" : "property/pattern-002.ttl",
+    "label" : "Test of sh:pattern at property shape 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/property-001",
+    "category" : "property",
+    "relativePath" : "property/property-001.ttl",
+    "label" : "Test of sh:property at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/qualifiedMinCountDisjoint-001",
+    "category" : "property",
+    "relativePath" : "property/qualifiedMinCountDisjoint-001.ttl",
+    "label" : "Test of sh:qualifiedMinCount with disjoint shapes at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/qualifiedValueShape-001",
+    "category" : "property",
+    "relativePath" : "property/qualifiedValueShape-001.ttl",
+    "label" : "Test of sh:qualifiedValueShape at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/qualifiedValueShapesDisjoint-001",
+    "category" : "property",
+    "relativePath" : "property/qualifiedValueShapesDisjoint-001.ttl",
+    "label" : "Test of sh:qualifiedValueShapesDisjoint at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "property/uniqueLang-001",
+    "category" : "property",
+    "relativePath" : "property/uniqueLang-001.ttl",
+    "label" : "Test of sh:uniqueLang at property shape 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 3,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=3 actualResults=3, expectedTriples=23 actualTriples=26, syntaxIssues=0"
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : false,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 3,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : "expectedConforms=false actualConforms=false, expectedResults=3 actualResults=3, expectedTriples=23 actualTriples=26, syntaxIssues=0"
+    }
+  }, {
+    "id" : "property/uniqueLang-002",
+    "category" : "property",
+    "relativePath" : "property/uniqueLang-002.ttl",
+    "label" : "Test uniqueLang with other boolean literal for true",
+    "expectedConforms" : true,
+    "expectedResultCount" : 0,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : true,
+      "actualResultCount" : 0,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/multipleTargets-001",
+    "category" : "targets",
+    "relativePath" : "targets/multipleTargets-001.ttl",
+    "label" : "Test of multiple targets 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/targetClass-001",
+    "category" : "targets",
+    "relativePath" : "targets/targetClass-001.ttl",
+    "label" : "Test of sh:targetClass 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/targetClassImplicit-001",
+    "category" : "targets",
+    "relativePath" : "targets/targetClassImplicit-001.ttl",
+    "label" : "Test of implicit sh:targetClass 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/targetNode-001",
+    "category" : "targets",
+    "relativePath" : "targets/targetNode-001.ttl",
+    "label" : "Test of sh:targetNode 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/targetObjectsOf-001",
+    "category" : "targets",
+    "relativePath" : "targets/targetObjectsOf-001.ttl",
+    "label" : "Test of sh:targetObjectsOf 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/targetSubjectsOf-001",
+    "category" : "targets",
+    "relativePath" : "targets/targetSubjectsOf-001.ttl",
+    "label" : "Test of sh:targetSubjectsOf 001",
+    "expectedConforms" : false,
+    "expectedResultCount" : 1,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 1,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "targets/targetSubjectsOf-002",
+    "category" : "targets",
+    "relativePath" : "targets/targetSubjectsOf-002.ttl",
+    "label" : "Test of sh:targetSubjectsOf 002",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  }, {
+    "id" : "validation-reports/shared",
+    "category" : "validation-reports",
+    "relativePath" : "validation-reports/shared.ttl",
+    "label" : "Test of validation report for shape shared by property constraints",
+    "expectedConforms" : false,
+    "expectedResultCount" : 2,
+    "pureShaclCore" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    },
+    "fullLayer4PreClosure" : {
+      "exactReportIsomorphic" : true,
+      "conformsMatch" : true,
+      "resultCountMatch" : true,
+      "actualConforms" : false,
+      "actualResultCount" : 2,
+      "syntaxIssueCount" : 0,
+      "discrepancyReason" : null
+    }
+  } ]
+}

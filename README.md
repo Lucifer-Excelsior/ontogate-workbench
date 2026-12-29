@@ -32,14 +32,14 @@
 
 | Nr. | Code Metadata Description | OntoGate Specification |
 | :---: | :--- | :--- |
-| **C1** | Current code version | `v1.0.1` |
-| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25719749`](https://doi.org/10.5281/zenodo.25719749) *(Zenodo archival snapshot of tag [`v1.0.1`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.1); concept DOI [`10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315))* |
+| **C1** | Current code version | `v1.0.2` |
+| **C2** | Permanent link to code/repository used for this code version | [`https://doi.org/10.5281/zenodo.25711315`](https://doi.org/10.5281/zenodo.25711315) *(Zenodo concept DOI; tag [`v1.0.2`](https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.2); version-specific `v1.0.2` Zenodo DOI backfilled upon release minting)* |
 | **C3** | Permanent link to Reproducible Capsule | `None` *(reproducible locally via zero-API-key Docker Compose; FAIR `w3id.org` PURL namespace pending [`perma-id/w3id.org#7687`](https://github.com/perma-id/w3id.org/pull/7687))* |
 | **C4** | Legal Code License | Apache License 2.0 (`Apache-2.0`) |
 | **C5** | Code versioning system used | `git` |
 | **C6** | Software code languages, tools, and services used | Java 21 (Spring Boot 3.5.16, Apache Jena 6.1.0 ARQ/SHACL/TDB2, OWL API 5.5.1, ELK 0.6.0, Flyway), TypeScript / React 19 (Next/Vinext), Node.js 22 (`@modelcontextprotocol/sdk`), Python 3.12+ (`rdflib`, `owlrl`, `pyshacl`), PostgreSQL 17.10, Docker Compose |
 | **C7** | Compilation requirements, operating environments & dependencies | Linux, macOS, or Windows (WSL2); Docker 24+ & Docker Compose v2 (or JDK 21 + Maven 3.9 + Node.js >= 22.13 + PostgreSQL 17 + Python 3.12+) |
-| **C8** | If available, link to developer documentation/manual | [`README.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/README.md), [`docs/ARCHITECTURE.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/docs/ARCHITECTURE.md), [`contracts/platform-api.openapi.yaml`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/contracts/platform-api.openapi.yaml), [`SECURITY.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.1/SECURITY.md) |
+| **C8** | If available, link to developer documentation/manual | [`README.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.2/README.md), [`docs/ARCHITECTURE.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.2/docs/ARCHITECTURE.md), [`contracts/platform-api.openapi.yaml`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.2/contracts/platform-api.openapi.yaml), [`SECURITY.md`](https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.2/SECURITY.md) |
 | **C9** | Support email for questions | `yinzheng@caict.ac.cn` (Zheng Yin, CAICT) & GitHub Issues (`https://github.com/Lucifer-Excelsior/ontogate-workbench/issues`) |
 
 ---
@@ -207,6 +207,16 @@ Measures live wall-clock latency (**Median, Interquartile Range `[Q1–Q3]`, `P9
 *(Diagnostic fidelity note: All four `owlReasoningStatus` values are exercised empirically in Table 2B: unmodified OBO Symptom Ontology (`symp.owl`, 8,763 triples, 1,020 classes, CC0 1.0) achieves full `COHERENT_COMPLETE` certification with 0 profile violations; W3C PROV-O, SOSA, SSN, and the medium-scale OBO Relation Ontology (`ro.owl`, 11,705 triples, CC0 1.0—with `owl:AnnotationProperty` `rdfs:range` exempted per W3C OWL 2 Direct Semantics §2 so ELK 0.6.0 classifies the full hierarchy in `25.62 ms`) pass consistency/coherency while honestly reporting `COHERENT_INCOMPLETE` with uncapped profile-violation counts; Manchester Pizza fails the gate with `INCOHERENT` by catching its 2 intentional unsatisfiable tutorial classes (`IceCream`, `CheeseyVegetableTopping`); and the companion PROV-O + SHACL + disjoint-ABox diagnostic fixture exercises non-zero Jena SHACL validation (`0.28 ms`) alongside pre-ELK Direct-Semantics `INCONSISTENT` detection (`0 ms` ELK short-circuit).)*
 <!-- BENCHMARK_TABLES_END -->
 
+#### Table 2C — Official W3C SHACL Core Test Suite (98 Approved Third-Party Tests)
+*(Offline snapshot of [`w3c/data-shapes`](https://github.com/w3c/data-shapes/tree/1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439/data-shapes-test-suite/tests/core) pinned at commit `1dcbcbdf` under `examples/benchmarks/w3c-shacl-core/`, reproduced via `npm run evaluate:shacl-w3c` → [`results/w3c-shacl-core-latest.json`](./results/w3c-shacl-core-latest.json) and independently cross-checked via `python scripts/verify-w3c-shacl-parity.py`.)*
+
+| Validation Configuration | `sh:conforms` Pass | `sh:conforms` + Violation Count | Exact RDF Report Isomorphism | Transparent Attribution of Divergences |
+|---|---:|---:|---:|---|
+| **OntoGate Layer-4 SHACL Core (No Pre-Closure)** | **98 / 98 (100.0%)** | **98 / 98 (100.0%)** | **96 / 98 (98.0%)** | Only 2 upstream Apache Jena 6.1 report-serialization quirks (`path/path-sequence-002` binary `P_Seq` list nesting; `property/uniqueLang-001` extra `sh:value`) |
+| **OntoGate Full Layer-4 (OWL 2 EL / OWL-RL Pre-Closure)** | **97 / 98 (99.0%)** | **94 / 98 (95.9%)** | **92 / 98 (93.9%)** | Exact 4 additional divergences are the 4 `sh:closed true` tests (`closed-001`, `closed-002`, `personexample`, `shacl-shacl`) where OWL 2 RL `eq-ref` (`r owl:sameAs r`) triggers closed-shape violations (`4`, `3`, `7`, `12` results) |
+| External `pySHACL 0.30.1` (`inference="none"`) | 97 / 98 (99.0%) | 97 / 98 (99.0%) | — | Fails `property/uniqueLang-002` (`"1"^^xsd:boolean` vs. lexical `"true"^^xsd:boolean`) |
+| External `pySHACL 0.30.1` (`inference="owlrl"`) | 96 / 98 (98.0%) | 93 / 98 (94.9%) | — | Matches OntoGate Full Layer-4 on **97 / 98** tests down to exact violation counts (`4`, `3`, `7`, `12` on the same 4 `sh:closed` tests), differing only on `property/uniqueLang-002` where OntoGate matches W3C |
+
 > **Benchmark Methodology Disclosure**:
 > - **Request-Thread Allocation Scope**: `allocatedMiB` captures the monotonic per-request delta from `ThreadMXBean.getThreadAllocatedBytes()` on the HTTP request thread and **excludes allocations performed on parallel ELK worker threads**; process-wide live heap occupancy (`MemoryMXBean.getHeapMemoryUsage().getUsed()`) is reported alongside it.
 > - **Same-JVM Peer Baseline, Inter-Tier Store Isolation & CPython Concurrency Context**: OntoGate executes inside a multi-threaded JVM (**ELK 0.6.0** parallel worker pool + **Apache Jena SHACL**), whereas the external Python baseline (**RDFLib** / **OWL-RL** / **pySHACL**) executes single-threaded in CPython. To eliminate runtime asymmetry and inter-tier state accumulation, Table 2A runs each tier and corpus on an isolated fresh Docker Compose volume (`ONTOGATE_BENCHMARK_ISOLATE_TIERS=1`, `storeStateBeforeTier={projectCount:0, namedGraphCount:0}`) and reports BOTH a **same-JVM standalone peer baseline** (`StandaloneJvmKrBaselineCli`: zero-HTTP/zero-Spring/zero-PG17/zero-TDB2 Apache Jena materialized RDFS + `ShaclValidator` + OWL-API `ELK 0.6.0`, `628.22 ms` median at $N=5{,}000$) AND symmetric $n = 10$ CPython `pySHACL` `RDFS`/`OWL-RL` baselines alongside OntoGate's decomposed pure-engine, bridge/entailment, and wrapper latencies (`2,230.01 ms` full gate at $N=5{,}000$, honestly exposing that per-call Jena→OWL-API serialization and monotonic fixpoint entailment dominate end-to-end validation latency and are prime targets for future incremental caching).
@@ -271,6 +281,10 @@ npm run test:ui-contracts
 
 # Run real headless Chrome CDP E2E across all 11 routes + 4 lazy /ontology sub-panels + RDF_XML/JSON_LD exports + 5-viewport reflow + zero dangling aria-controls
 npm run test:e2e
+
+# Run official 98-test W3C SHACL Core conformance suite & Python pySHACL cross-engine parity check
+npm run evaluate:shacl-w3c
+python scripts/verify-w3c-shacl-parity.py
 
 # Run Java 21 backend integration, threat-model & OpenAPI contract coverage tests (H2 + live PostgreSQL 17 concurrency)
 npm run test:api

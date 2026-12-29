@@ -1,6 +1,6 @@
 {
   "name": "ontogate-workbench",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -29,6 +29,7 @@
     "reproduce:examples": "node scripts/reproduce-paper-examples.mjs",
     "benchmark:paper": "node scripts/benchmark-paper.mjs",
     "evaluate:gate": "node scripts/evaluate-governance-gate.mjs",
+    "evaluate:shacl-w3c": "node scripts/evaluate-w3c-shacl-core.mjs",
     "test:ui-contracts": "node scripts/test-ui-contracts.mjs",
     "test:contracts": "node --test tests/ontology-package.test.mjs tests/semantic-changeset.test.mjs tests/source-fingerprint.test.mjs tests/standards-interoperability.test.mjs",
     "test:api": "mkdir -p .ci-cache/m2 && docker run --rm --user \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"$PWD/.ci-cache/m2:/tmp/.m2\" -v \"$PWD:/workspace\" -w /workspace/services/ontogate-api maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 mvn --batch-mode --no-transfer-progress -Dmaven.repo.local=/tmp/.m2 test",

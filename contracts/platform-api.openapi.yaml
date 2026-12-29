@@ -2,7 +2,7 @@ openapi: 3.1.0
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 info:
   title: OntoGate API
-  version: 1.0.1
+  version: 1.0.2
   description: Governed ontology engineering workbench API covering atomic semantic ChangeSets, layered OWL 2 EL coherency/profile
     and SHACL preflight gates, bi-temporal ABox timelines with portable W3C RDF export, deterministic TBox graph analytics,
     immutable SHA-256 W3C Ontology Packages, and read-only role/quota-governed MCP tools.

@@ -10,7 +10,7 @@ WORKDIR /workspace/services/ontogate-api
 RUN --mount=type=cache,target=/root/.m2 mvn --batch-mode --no-transfer-progress -DskipTests package \
   && mkdir -p /workspace/extracted \
   && cd /workspace/extracted \
-  && jar -xf /workspace/services/ontogate-api/target/ontogate-api-1.0.1.jar
+  && jar -xf /workspace/services/ontogate-api/target/ontogate-api-1.0.2.jar
 
 FROM ${JAVA_RUNTIME_IMAGE} AS runtime
 RUN if command -v apk >/dev/null 2>&1; then \

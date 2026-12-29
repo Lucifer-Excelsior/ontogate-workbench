@@ -18,3 +18,7 @@ shasum -a 256 examples/benchmarks/prov-o.ttl examples/benchmarks/sosa.ttl exampl
 ```
 
 These files are kept unmodified as external benchmark inputs to measure OntoGate's RDF/OWL ingestion latency, ELK OWL 2 EL classification/coherency checks (including explicit four-valued `owlReasoningStatus` completeness reporting and uncapped `owlProfileViolationTotalCount`), deterministic 2-hop TBox graph analytics, and real-world corpus mutation gating. (Note: when merged into a newly initialized OntoGate project workspace, 1–3 project metadata triples (`owl:Ontology` / `dcterms:title` / workspace header statements) are added alongside the raw imported statements.)
+
+## Official W3C SHACL Core Test Suite (`examples/benchmarks/w3c-shacl-core/`)
+
+To provide independent third-party SHACL Core specification conformance evidence beyond author-constructed scenarios, OntoGate also bundles all **98** `mf:status sht:approved` `sht:Validate` test cases across all 7 categories (`complex`, `misc`, `node`, `path`, `property`, `targets`, `validation-reports`) of the official [W3C SHACL Core Test Suite](https://github.com/w3c/data-shapes/tree/1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439/data-shapes-test-suite/tests/core) (pinned commit `1dcbcbdf7bb5c8c887cca63bded4ef6666f8e439`, W3C Software and Document License preserved verbatim in `w3c-shacl-core/LICENSE.md`). Run `npm run evaluate:shacl-w3c` (or `W3cShaclCoreConformanceTest` in `npm run test:api`) and `python scripts/verify-w3c-shacl-parity.py` to reproduce `results/w3c-shacl-core-latest.json` offline.

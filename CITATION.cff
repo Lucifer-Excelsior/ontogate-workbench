@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "OntoGate: An Open-Source Workbench for Governed Ontology Engineering, Bi-Temporal Fact Tracking, and Read-Only MCP Runtime"
 message: "If you use OntoGate in your research or engineering workflows, please cite it using the metadata below."
 type: software
-version: "1.0.1"
-date-released: "2026-12-28"
+version: "1.0.2"
+date-released: "2026-12-29"
 doi: "10.5281/zenodo.25719749"
 identifiers:
   - type: doi

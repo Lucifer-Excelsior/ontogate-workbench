@@ -82,11 +82,11 @@ test("docs/w3id/.htaccess enforces RFC 9110 Accept content negotiation and q=0 e
     return null;
   }
 
-  const HTML_BT = "https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/docs/ARCHITECTURE.md#5-fair-bi-temporal--provenance-rdf-vocabularies-httpsw3idorgontogate-workbenchns";
-  const TTL_BT = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-bitemporal.ttl";
-  const RDF_BT = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-bitemporal.rdf";
-  const JLD_BT = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-bitemporal.jsonld";
-  const JLD_PR = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-provenance.jsonld";
+  const HTML_BT = "https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.2/docs/ARCHITECTURE.md#5-fair-bi-temporal--provenance-rdf-vocabularies-httpsw3idorgontogate-workbenchns";
+  const TTL_BT = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.2/vocab/ontogate-bitemporal.ttl";
+  const RDF_BT = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.2/vocab/ontogate-bitemporal.rdf";
+  const JLD_BT = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.2/vocab/ontogate-bitemporal.jsonld";
+  const JLD_PR = "https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.2/vocab/ontogate-provenance.jsonld";
 
   const cases = [
     ["ns/bitemporal", "text/turtle", TTL_BT],

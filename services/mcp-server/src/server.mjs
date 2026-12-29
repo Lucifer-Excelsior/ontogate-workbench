@@ -6,7 +6,7 @@ import { asMcpTool, PlatformClient, PlatformProblem } from "./platform-client.mj
 export function createOntologyMcpServer(config, options = {}) {
   const client = options.platformClient || new PlatformClient(config, options.fetchImplementation);
   const server = new Server(
-    { name: "ontogate", version: "1.0.1" },
+    { name: "ontogate", version: "1.0.2" },
     {
       capabilities: { tools: { listChanged: false } },
       instructions: "Use the published read-only tools to query this semantic solution. Access, masking and hourly quotas are enforced by OntoGate."

@@ -12,7 +12,7 @@
 
   <groupId>io.ontogate</groupId>
   <artifactId>ontogate-api</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.2</version>
   <name>OntoGate API</name>
   <description>OntoGate governed ontology engineering workbench API (Apache Jena, OWL API, ELK, bi-temporal ABox timeline, and read-only MCP runtime)</description>
   <url>https://github.com/Lucifer-Excelsior/ontogate-workbench</url>
@@ -27,7 +27,7 @@
     <url>https://github.com/Lucifer-Excelsior/ontogate-workbench</url>
     <connection>scm:git:https://github.com/Lucifer-Excelsior/ontogate-workbench.git</connection>
     <developerConnection>scm:git:https://github.com/Lucifer-Excelsior/ontogate-workbench.git</developerConnection>
-    <tag>v1.0.1</tag>
+    <tag>v1.0.2</tag>
   </scm>
   <developers>
     <developer>
