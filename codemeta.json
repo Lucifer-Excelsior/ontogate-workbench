@@ -5,7 +5,7 @@
   "description": "OntoGate is an open-source, local-first workbench for governed ontology engineering and reproducible agent consumption. Built on Apache Jena (ARQ, SHACL, TDB2), OWL API, and the ELK 0.6.0 OWL 2 EL reasoner, it unifies non-writing AI/document proposals, layered pre-commit consistency/coherency/SHACL/bi-temporal conflict gates, portable W3C bi-temporal ABox timelines and revision provenance vocabularies (RDF 1.1 Reification + PROV-O + OWL-Time), deterministic 2-hop TBox graph analytics, immutable SHA-256 W3C Ontology Packages, and a role- and quota-governed read-only Model Context Protocol (MCP) runtime.",
   "version": "1.0.2",
   "dateReleased": "2026-12-29",
-  "identifier": "https://doi.org/10.5281/zenodo.25719749",
+  "identifier": "https://doi.org/10.5281/zenodo.25748896",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/Lucifer-Excelsior/ontogate-workbench",
   "url": "https://github.com/Lucifer-Excelsior/ontogate-workbench",

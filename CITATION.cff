@@ -4,11 +4,11 @@ message: "If you use OntoGate in your research or engineering workflows, please 
 type: software
 version: "1.0.2"
 date-released: "2026-12-29"
-doi: "10.5281/zenodo.25719749"
+doi: "10.5281/zenodo.25748896"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25719749"
-    description: "Zenodo archival DOI for OntoGate v1.0.1"
+    value: "10.5281/zenodo.25748896"
+    description: "Zenodo archival DOI for OntoGate v1.0.2"
   - type: doi
     value: "10.5281/zenodo.25711315"
     description: "Zenodo concept DOI representing all archived versions of OntoGate"
